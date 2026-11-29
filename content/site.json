@@ -1,0 +1,205 @@
+{
+  "name": "彼界岛 Bronjland",
+  "tagline": "故事在此相遇，世界由此展开。",
+  "description": "彼界岛是一个进行原创故事、游戏与世界观创作的社团。",
+  "steam": "https://store.steampowered.com/app/3909970/DeCoDiaryvolume_1___Atheohood/",
+  "qq": "181162554",
+  "social": [
+    {
+      "name": "哔哩哔哩",
+      "url": "https://space.bilibili.com/80248284"
+    },
+    {
+      "name": "小红书",
+      "url": "https://www.xiaohongshu.com/user/profile/66f3f611000000000b032cd8"
+    },
+    {
+      "name": "小黑盒",
+      "url": "https://www.xiaoheihe.cn/app/user/profile/95750733"
+    }
+  ],
+  "works": [
+    {
+      "id": "dcd",
+      "title": "祀学日记·起：爱丽斯篇",
+      "subtitle": "DeCoDiary.volume 1 起 ~ Atheohood",
+      "category": "视觉小说",
+      "status": "Demo 已推出 · 正式版开发中",
+      "description": "一位转学生，一座岛屿，关于「仪式」的疑问。用“回忆”的力量，决定命运。",
+      "image": "hero.webp",
+      "sections": [
+        {
+          "title": "走进故事",
+          "text": "转学生「笫咲影」来到 Isle 岛上的学校，试着融入新的生活、结交新的朋友。关于岛上秘仪的传闻，却让她逐渐触及日常背后的秘密。",
+          "image": "academy.webp",
+          "caption": "Isle 岛上的学院"
+        },
+        {
+          "title": "回忆系统",
+          "text": "在 DCD 的「回忆系统」中，玩家对过去事件的回忆选择，将影响故事的走向。"
+        },
+        {
+          "title": "作品中的作品",
+          "text": "DCD 拥有独立的叙事世界。在 DCD 的故事中，以太世界作为作品中的作品出现；此界岛系列则以以太世界为创作背景。两者不共享同一层级的世界观。"
+        },
+        {
+          "title": "启程之前",
+          "text": "正式版发售日期与价格以 Steam 商店及正式公告为准。欢迎在游戏交流群交流体验与反馈，涉及关键情节时请标记剧透。"
+        }
+      ],
+      "series": "dcd",
+      "characters": [
+        {
+          "name": "笫咲影",
+          "image": "zxy.webp",
+          "description": "来到 Isle 岛的转学生。她试着融入新的生活，并逐渐接触岛上关于仪式的传闻。"
+        },
+        {
+          "name": "爱丽斯",
+          "image": "alice.webp",
+          "description": "《祀学日记·起：爱丽斯篇》角色。"
+        }
+      ],
+      "media": [
+        {
+          "title": "困意的窥视 · PV1",
+          "url": "https://www.cngal.org/articles/index/7908",
+          "description": "前往 CnGal 查看宣传影像收录资讯。"
+        }
+      ]
+    }
+  ],
+  "worlds": [
+    {
+      "id": "ether",
+      "title": "认识以太世界",
+      "subtitle": "THE ETHER WORLD",
+      "category": "入门导览",
+      "description": "以太世界由许多彼此分隔的叙事空间组成。每个空间都有自己的故事、文明与法则。",
+      "image": "world.webp",
+      "sections": [
+        {
+          "title": "一个世界，不止一种故事",
+          "text": "叙事空间是故事发生的世界。不同的叙事空间可能具有不同的物理法则、文化和历史，因此适合讲述不同类型的故事。"
+        },
+        {
+          "title": "从哪里开始",
+          "text": "可以从叙事空间的简介开始阅读，逐步认识不同的文明与故事。此界岛系列以以太世界为背景；DCD 是独立的作品系列，其中以太世界作为作品中的作品出现。"
+        }
+      ]
+    },
+    {
+      "id": "human-earth",
+      "title": "人界",
+      "subtitle": "SNo.1 · HUMAN EARTH",
+      "category": "叙事空间",
+      "description": "与现实相近的叙事空间，拥有自身的历史与故事。",
+      "tone": "human",
+      "sections": [
+        {
+          "title": "空间概览",
+          "text": "人界是以现实世界为参照的叙事空间。熟悉的生活经验可以成为读者进入这一世界的起点，而具体历史及故事中的差异将在作品中呈现。"
+        }
+      ]
+    },
+    {
+      "id": "realm-of-death",
+      "title": "死界",
+      "subtitle": "SNo.4 · REALM OF DEATH",
+      "category": "叙事空间",
+      "description": "关于灵魂、死亡与另一种文明的世界。",
+      "tone": "death",
+      "sections": [
+        {
+          "title": "空间概览",
+          "text": "死界是以灵魂及死后世界为主题的叙事空间。生活于这里的死神拥有独特的社会与知识体系。"
+        }
+      ]
+    },
+    {
+      "id": "persutopia",
+      "title": "桃源乡",
+      "subtitle": "PERSUTOPIA",
+      "category": "叙事空间",
+      "description": "另一个拥有自身历史与生活方式的世界。",
+      "tone": "green",
+      "sections": [
+        {
+          "title": "空间概览",
+          "text": "桃源乡是以太世界诸叙事空间之一。更多故事与细节将由经过审核的创作内容逐步呈现。"
+        }
+      ]
+    }
+  ],
+  "journal": [
+    {
+      "id": "dcd-pv1",
+      "title": "困意的窥视｜《DeCoDiary - 祀学日记》PV1",
+      "category": "宣传影像",
+      "tags": [
+        "DCD",
+        "PV"
+      ],
+      "description": "前往 CnGal 查看 PV1 的收录资讯及原文入口。",
+      "url": "https://www.cngal.org/articles/index/7908",
+      "source": "CnGal · 外部收录",
+      "pinned": false
+    }
+  ],
+  "members": [],
+  "email": "",
+  "cngal": {
+    "circle": "https://www.cngal.org/entries/index/6119",
+    "dcd": "https://www.cngal.org/entries/index/6191"
+  },
+  "series": [
+    {
+      "id": "dcd",
+      "title": "DCD 系列",
+      "subtitle": "DeCoDiary",
+      "description": "以独立的世界观展开的视觉小说系列。孤岛、秘仪与记忆，构成了《祀学日记·起：爱丽斯篇》的故事入口。",
+      "image": "hero.webp",
+      "status": "已有公开试玩版",
+      "url": "dcd-series.html"
+    },
+    {
+      "id": "this-island",
+      "title": "此界岛系列",
+      "subtitle": "ETHER WORLD",
+      "description": "围绕以太世界展开的创作系列。不同的叙事空间拥有各自的法则、文明与故事。",
+      "image": "world.webp",
+      "status": "世界观导览",
+      "url": "universe.html"
+    }
+  ],
+  "projects": [
+    {
+      "id": "trpg",
+      "title": "TRPG 计划",
+      "subtitle": "TABLETOP ROLEPLAYING GAME",
+      "category": "TRPG",
+      "status": "企划",
+      "description": "桌面角色扮演游戏相关创作计划。",
+      "sections": [
+        {
+          "title": "企划方向",
+          "text": "围绕桌面角色扮演游戏开展创作。具体规则系统、背景与发行安排以之后公开的资讯为准。"
+        }
+      ]
+    },
+    {
+      "id": "tcg",
+      "title": "TCG 计划",
+      "subtitle": "TRADING CARD GAME",
+      "category": "TCG",
+      "status": "企划",
+      "description": "集换式卡牌游戏相关创作计划。",
+      "sections": [
+        {
+          "title": "企划方向",
+          "text": "围绕集换式卡牌游戏开展创作。具体规则、世界观归属与测试安排以之后公开的资讯为准。"
+        }
+      ]
+    }
+  ]
+}
