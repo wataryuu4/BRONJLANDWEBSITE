@@ -1,9 +1,123 @@
-(()=>{'use strict';
-const remote='https://raw.githubusercontent.com/wataryuu4/BRONJLANDWEBSITE/main/assets/';
-for(const img of document.querySelectorAll('img[data-original]')){const fallback=()=>{if(!img.dataset.retried){img.dataset.retried='1';img.src=remote+encodeURIComponent(img.dataset.original)}else{img.classList.add('missing');img.closest('button.zoom')?.setAttribute('disabled','');}};img.addEventListener('error',fallback);if(img.complete&&!img.naturalWidth)fallback();}
-const menu=document.querySelector('.menu'),nav=document.querySelector('#nav');menu?.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});nav?.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');menu?.setAttribute('aria-expanded','false');}});
-const chips=[...document.querySelectorAll('.chip')],input=document.querySelector('.search input'),tiles=[...document.querySelectorAll('.filter-grid .tile')];const selected=new Set();function filter(){const q=(input?.value||'').trim().toLowerCase().split(/\s+/).filter(Boolean);let n=0;for(const t of tiles){const tags=JSON.parse(t.dataset.tags||'[]');const show=[...selected].every(tag=>tags.includes(tag))&&q.every(word=>t.dataset.search.includes(word));t.hidden=!show;if(show)n++;}const result=document.querySelector('.results'),empty=document.querySelector('.listing .empty');if(result)result.textContent=`共 ${n} 条资讯`;if(empty)empty.hidden=n!==0;}
-for(const c of chips)c.addEventListener('click',()=>{const tag=c.dataset.category;if(!tag)selected.clear();else if(selected.has(tag))selected.delete(tag);else selected.add(tag);for(const b of chips){const a=b.dataset.category?selected.has(b.dataset.category):!selected.size;b.classList.toggle('active',a);b.setAttribute('aria-pressed',String(a));}filter();});input?.addEventListener('input',filter);
-const dialog=document.querySelector('#lightbox');let trigger;for(const button of document.querySelectorAll('.zoom'))button.addEventListener('click',()=>{const source=button.querySelector('img');if(!source?.naturalWidth)return;trigger=button;const img=dialog.querySelector('img');img.src=source.currentSrc||source.src;img.alt=button.dataset.caption;dialog.querySelector('p').textContent=button.dataset.caption;dialog.showModal();});dialog?.querySelector('.close')?.addEventListener('click',()=>dialog.close());dialog?.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});dialog?.addEventListener('close',()=>trigger?.focus());
-for(const b of document.querySelectorAll('[data-copy]'))b.addEventListener('click',async()=>{const status=b.parentElement.querySelector('.copy-status');try{if(!navigator.clipboard)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(b.dataset.copy);if(status)status.textContent='群号已复制。';}catch{if(status)status.textContent='请手动复制群号：'+b.dataset.copy;}});
+(() => {
+  'use strict';
+
+  const remoteAssets = 'https://raw.githubusercontent.com/wataryuu4/BRONJLANDWEBSITE/main/assets/';
+  for (const img of document.querySelectorAll('img[data-original]')) {
+    const fallback = () => {
+      if (!img.dataset.retried) {
+        img.dataset.retried = '1';
+        img.src = remoteAssets + encodeURIComponent(img.dataset.original);
+      } else {
+        img.classList.add('missing');
+        img.closest('button.zoom')?.setAttribute('disabled', '');
+      }
+    };
+    img.addEventListener('error', fallback);
+    if (img.complete && !img.naturalWidth) fallback();
+  }
+
+  const menu = document.querySelector('.menu');
+  const nav = document.querySelector('#nav');
+  if (menu && nav) {
+    const setOpen = open => menu.setAttribute('aria-expanded', String(open));
+    const isOpen = () => menu.getAttribute('aria-expanded') === 'true';
+    menu.addEventListener('click', () => setOpen(!isOpen()));
+    nav.addEventListener('click', event => {
+      if (event.target.closest('a')) setOpen(false);
+    });
+    menu.parentElement.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !isOpen() || !menu.offsetWidth) return;
+      setOpen(false);
+      menu.focus();
+    });
+    menu.hidden = false;
+  }
+
+  const filters = document.querySelector('.listing .filterbar');
+  if (filters) {
+    const listing = filters.closest('.listing');
+    const input = filters.querySelector('input[type="search"]');
+    const chips = [...filters.querySelectorAll('.chip')];
+    const entries = [...listing.querySelectorAll('.news-row')].map(row => ({
+      row,
+      tags: JSON.parse(row.dataset.tags),
+      text: row.dataset.search,
+    }));
+    const feedback = listing.querySelector('.news-feedback');
+    const result = feedback.querySelector('.results');
+    const clear = feedback.querySelector('.clear-filters');
+    const empty = listing.querySelector('.empty');
+    const selected = new Set();
+
+    function filterNews() {
+      const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const labels = [...selected];
+      let visible = 0;
+      for (const { row, tags, text } of entries) {
+        row.hidden = !labels.every(tag => tags.includes(tag)) || !words.every(word => text.includes(word));
+        if (!row.hidden) visible++;
+      }
+      for (const chip of chips) {
+        const active = chip.dataset.category ? selected.has(chip.dataset.category) : !selected.size;
+        chip.classList.toggle('active', active);
+        chip.setAttribute('aria-pressed', String(active));
+      }
+      result.textContent = `共 ${visible} 条资讯`;
+      empty.hidden = visible !== 0;
+      clear.hidden = !selected.size && !input.value;
+    }
+
+    for (const chip of chips) {
+      chip.addEventListener('click', () => {
+        const label = chip.dataset.category;
+        if (!label) selected.clear();
+        else if (selected.has(label)) selected.delete(label);
+        else selected.add(label);
+        filterNews();
+      });
+    }
+    input.addEventListener('input', filterNews);
+    clear.addEventListener('click', () => {
+      input.value = '';
+      selected.clear();
+      input.focus();
+      filterNews();
+    });
+    filterNews();
+    filters.hidden = false;
+    feedback.hidden = false;
+  }
+
+  const dialog = document.querySelector('#lightbox');
+  let trigger;
+  for (const button of document.querySelectorAll('.zoom')) {
+    button.addEventListener('click', () => {
+      const source = button.querySelector('img');
+      if (!source?.naturalWidth) return;
+      trigger = button;
+      const image = dialog.querySelector('img');
+      image.src = source.currentSrc || source.src;
+      image.alt = button.dataset.caption;
+      dialog.querySelector('p').textContent = button.dataset.caption;
+      dialog.showModal();
+    });
+  }
+  dialog?.querySelector('.close')?.addEventListener('click', () => dialog.close());
+  dialog?.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog?.addEventListener('close', () => trigger?.focus());
+
+  for (const button of document.querySelectorAll('[data-copy]')) {
+    button.addEventListener('click', async () => {
+      const status = button.parentElement.querySelector('.copy-status');
+      try {
+        if (!navigator.clipboard) throw Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(button.dataset.copy);
+        if (status) status.textContent = '群号已复制。';
+      } catch {
+        if (status) status.textContent = '请手动复制群号：' + button.dataset.copy;
+      }
+    });
+  }
 })();
