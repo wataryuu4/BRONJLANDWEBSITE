@@ -44,8 +44,76 @@ write('journal.html','资讯中心','重要公告、开发日志与外部资讯�
 for(const x of journal.filter(x=>!x.url))write(routes.journal(x),x.title,x.description,'journal.html',detail(x,'journal.html',`<div class="news-tags">${tags(x).map(t=>`<span>${e(t)}</span>`).join('')}</div>`));
 write('about.html','关于彼界岛',data.description,'about.html',`<section class="wrap section">${heading('ABOUT BRONJLAND','你好，这里是彼界岛。','原创故事、游戏与世界观创作。')}<div class="about-layout"><div class="article-body"><section><h2>我们的创作</h2><p>彼界岛是进行原创创作的社团。DCD 与此界岛是不同的作品系列，我们也在开展 TRPG 和 TCG 相关企划。</p></section><section><h2>作品与世界</h2><p>不同系列拥有各自的世界观。DCD 中的以太世界作为作品中的作品出现，此界岛系列则以以太世界为创作背景。</p></section>${data.members.filter(m=>!m.draft).length?`<section><h2>创作者</h2><div class="members">${data.members.filter(m=>!m.draft).map(m=>`<article><h3>${e(m.name)}</h3><p>${e(m.role)}</p><p>${e(m.bio)}</p></article>`).join('')}</div></section>`:''}</div><div>${img('sea.webp','海洋与岛屿','about-art')}</div></div><section id="contact" class="contact"><p class="eyebrow">KEEP IN TOUCH</p><h2>关注与交流</h2><div class="contact-links">${ext(data.steam,'Steam 商店与 Demo','btn outline')}${links()}<button class="btn outline copy" data-copy="${e(data.qq)}">QQ群 ${e(data.qq)} · 复制群号</button><span class="copy-status" aria-live="polite"></span></div><div class="contact-mail"><h3>联系邮箱</h3>${email()||'<p>邮箱地址待公布。</p>'}</div></section></section>`);
 write('404.html','页面未找到','返回彼界岛首页。','',`<div class="wrap section">${heading('404','这座岛屿暂时无法抵达。')}<a class="btn outline" href="index.html">返回首页</a></div>`);
-fs.mkdirSync(path.join(out,'assets'),{recursive:true});for(const f of ['portal.css','portal.js','dcd.css'])fs.copyFileSync(path.join(root,'src',f),path.join(out,'assets',f));fs.writeFileSync(path.join(out,'.nojekyll'),'');console.log('Generated '+fs.readdirSync(out).filter(x=>x.endsWith('.html')).length+' pages.');
+fs.mkdirSync(path.join(out,'assets'),{recursive:true});for(const f of ['portal.css','portal.js','dcd.css','nfc.css','nfc.js'])fs.copyFileSync(path.join(root,'src',f),path.join(out,'assets',f));fs.writeFileSync(path.join(out,'.nojekyll'),'');
 
 // Preserve local image assets when building from the existing Pages repository.
 const imageSource=path.join(root,"assets");
 if(fs.existsSync(imageSource))for(const name of fs.readdirSync(imageSource)){if(/\.(png|webp|jpe?g|svg)$/i.test(name))fs.copyFileSync(path.join(imageSource,name),path.join(out,"assets",name));}
+
+// Hidden DCD NFC character folio pages (unlinked from public pages, noindex/nofollow).
+const nfcConfigPath=path.join(root,'content/nfc-characters.json');
+if(fs.existsSync(nfcConfigPath)){
+  const nfc=JSON.parse(fs.readFileSync(nfcConfigPath,'utf8'));
+  const basePath=id(nfc.nfcBasePath||'nfc');
+  const nfcOut=path.join(out,basePath);
+  fs.rmSync(nfcOut,{recursive:true,force:true});
+  fs.mkdirSync(nfcOut,{recursive:true});
+
+  const emblemSvg=type=>{
+    if(type==='key') return `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="22" r="11"/><circle cx="22" cy="22" r="4"/><path d="M30 30 L50 50 M42 42 L48 36 M47 47 L53 41"/></svg>`;
+    if(type==='prism') return `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="32,8 56,50 8,50"/><path d="M32,8 L32,50 M20,29 L44,29"/></svg>`;
+    return `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="22"/><polygon points="32,14 38,32 32,50 26,32"/><circle cx="32" cy="32" r="2.5"/></svg>`;
+  };
+
+  const nfcLayout=(title,desc,prefix,body)=>`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="text-scale" content="scale"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#344b4b"><meta name="description" content="${e(desc)}"><meta property="og:title" content="${e(title)} · 彼界岛"><meta property="og:description" content="${e(desc)}"><title>${e(title)} · 彼界岛 Bronjland</title><link rel="icon" href="${prefix}assets/mark.png"><link rel="stylesheet" href="${prefix}assets/portal.css"><link rel="stylesheet" href="${prefix}assets/dcd.css"><link rel="stylesheet" href="${prefix}assets/nfc.css"><script src="${prefix}assets/portal.js" defer></script><script src="${prefix}assets/nfc.js" defer></script></head><body class="dcd-theme nfc-theme"><a class="skip" href="#main">跳至正文</a><header class="top"><div class="nav-wrap"><a class="brand" href="${prefix}index.html" aria-label="彼界岛首页"><img class="brand-img" src="${prefix}assets/brand.png" data-original="brand.png" alt="" decoding="async"><span class="brand-text">彼界岛 <small>BRONJLAND</small></span></a><button class="menu" aria-expanded="false" aria-controls="nav">菜单 <span>☰</span></button><nav id="nav" aria-label="主导航">${nav.map(([href,label])=>`<a href="${prefix}${href}">${label}</a>`).join('')}</nav>${ext(data.steam,'体验 DCD','nav-cta')}</div></header><main id="main">${body}</main><footer id="connect" class="footer"><div class="wrap footer-grid"><div><p class="eyebrow">BRONJLAND / 彼界岛</p><h2>故事在此相遇，世界由此展开。</h2><p>故事、画面与想象。</p></div><div><h3>探索</h3>${nav.slice(1).map(([url,label])=>`<a href="${prefix}${url}">${label}</a>`).join('')}</div><div><h3>关注与交流</h3>${ext(data.steam,'Steam')}${links()}${email()}<button class="copy" data-copy="${e(data.qq)}">QQ ${e(data.qq)} · 复制</button><span class="copy-status" aria-live="polite"></span></div></div><div class="wrap footnote">© 彼界岛 Bronjland · 创作内容及相关素材归其权利人所有。</div></footer><dialog id="lightbox" closedby="any" aria-label="图片预览"><button class="close" aria-label="关闭图片预览">×</button><img alt=""><p></p></dialog></body></html>`;
+
+  // Quiet gate page at /nfc/ (links to zero character slugs)
+  const gate=nfc.gate||{};
+  const gateBody=`<section class="nfc-shell nfc-gate"><div class="nfc-gate-card"><p class="nfc-kicker">${e(gate.eyebrow||'DE CODIARY · ARCHIVE GATE')}</p><h1>${e(gate.title||'未感应到秘藏信物')}</h1><p>${e(gate.lead||'')}</p><p>${e(gate.body||'')}</p><div class="nfc-actions-bar"><a class="nfc-btn-primary" href="../dcd.html">前往《祀学日记》专题页 →</a><a class="nfc-btn-ghost" href="../index.html">返回彼界岛首页</a></div></div></section>`;
+  fs.writeFileSync(path.join(nfcOut,'index.html'),nfcLayout(gate.title||'秘藏入口',gate.lead||'祀学日记 NFC 秘藏入口','../',gateBody));
+
+  // Individual permanent character pages at /nfc/<slug>/
+  for(const c of nfc.characters||[]){
+    const slug=id(c.slug);
+    const charDir=path.join(nfcOut,slug);
+    fs.mkdirSync(charDir,{recursive:true});
+    const t=c.theme||{};
+    const styleVars=`--char-accent:${e(t.accent||'#487863')};--char-accent-deep:${e(t.accentDeep||'#2f5746')};--char-tint:${e(t.tint||'#deeee5')};--char-halftone:${e(t.halftone||'#78b59a')};--char-secondary:${e(t.secondary||'#664d7e')};--char-seal-bg:${e(t.sealBg||'#345949')};`;
+    const notes=Array.isArray(c.draftNotes)?c.draftNotes:[];
+    const firstNote=notes[0]||{label:'暂记',text:'正式内容正在整理中，请稍后再来轻触查看。'};
+    const entries=Array.isArray(c.entries)?c.entries:[];
+    const hasEntries=c.status==='active'&&entries.length>0;
+
+    const portraitHtml=c.portrait
+      ? `<button type="button" class="nfc-portrait-zoom" data-caption="${e(c.portraitAlt||c.name)}" aria-label="放大查看 ${e(c.name)} 立绘"><img src="../../${asset(c.portrait)}" alt="${e(c.portraitAlt||c.name)}" style="--portrait-pos:${e(c.portraitPosition||'center 18%')}" width="900" height="1400" fetchpriority="high" decoding="async"><span class="nfc-portrait-caption"><span>${e(c.portraitAlt||c.name)}</span><span>点击放大 ↗</span></span></button>`
+      : `<div class="nfc-portrait-placeholder">${emblemSvg(c.emblem)}<span>${e(c.romanized||c.name)}</span></div>`;
+
+    const notesJson=JSON.stringify(notes).replace(/</g,'\\u003c');
+    const dotsHtml=notes.length>1
+      ? `<div class="nfc-note-dots" data-note-dots aria-label="切换残页">${notes.map((_,i)=>`<button type="button" class="nfc-dot-btn" data-note-index="${i}" aria-label="第 ${i+1} 张残页" aria-current="${i===0?'true':'false'}"></button>`).join('')}</div>`
+      : '';
+
+    const diarySectionHtml=hasEntries
+      ? `<div class="nfc-section-head"><p>02 / JOURNAL</p><h2>${e(c.name)}的手记</h2></div><div class="nfc-entry-list">${entries.map(en=>`<article class="nfc-entry"><div class="nfc-entry-meta">${en.date?`<time datetime="${e(en.date)}">${e(en.date)}</time>`:''}${en.tag?`<span>${e(en.tag)}</span>`:''}</div><h3>${e(en.title)}</h3><p class="nfc-entry-body">${e(en.body)}</p></article>`).join('')}</div>`
+      : `<div class="nfc-section-head"><p>02 / UPCOMING</p><h2>后续专栏预告</h2></div><div class="nfc-upcoming-grid">${(c.upcomingSections||[]).map(sec=>`<article class="nfc-ruled-card"><div class="nfc-ruled-top"><span class="nfc-ruled-code">${e(sec.code)}</span><span class="nfc-ruled-date">${e(sec.datePlaceholder||'筹备中')}</span></div><h3>${e(sec.title)}</h3><p>${e(sec.desc)}</p><div class="nfc-ruled-lines" aria-hidden="true"></div></article>`).join('')}</div>`;
+
+    const body=`<div class="nfc-folio" data-char-id="${e(c.id)}" style="${styleVars}">
+<div class="nfc-seal-strip"><div class="nfc-seal-strip-inner"><span class="nfc-seal-status"><span class="nfc-seal-dot" aria-hidden="true"></span><span>DE CODIARY · ${e(c.archiveNo||'FILE')} · ${e(c.statusLabel||'筹备中')}</span></span><span class="nfc-visit-pill" data-visit-count>NFC 秘藏已解锁</span></div></div>
+<section class="nfc-hero"><div class="nfc-shell nfc-hero-grid">
+<div class="nfc-plate-wrap"><div class="nfc-plate"><div class="nfc-plate-header"><span class="nfc-plate-sig">DeCoDiary.</span><span class="nfc-plate-code">${e(c.archiveNo||'FILE')}</span></div><div class="nfc-portrait-frame">${portraitHtml}</div><div class="nfc-stamp" aria-hidden="true">${e(c.sealStamp||'封缄 · 筹备中')}</div></div>${c.portraitBadge?`<p class="nfc-plate-badge">${e(c.portraitBadge)}</p>`:''}</div>
+<div class="nfc-meta-col">
+<div class="nfc-identity-head"><div><p class="nfc-kicker">${e(nfc.series||'DeCoDiary · 祀学日记')}</p><h1 class="nfc-name">${e(c.name)}</h1><p class="nfc-romanized">${e(c.romanized||'')}</p><p class="nfc-role">${e(c.role||'')}</p></div><div class="nfc-emblem-mark">${emblemSvg(c.emblem)}</div></div>
+<p class="nfc-summary">${e(c.summary||'')}</p>
+<dl class="nfc-dossier">${(c.dossier||[]).map(d=>`<div><dt>${e(d.label)}</dt><dd>${e(d.value)}</dd></div>`).join('')}</dl>
+<section class="nfc-slip" aria-label="秘藏残页"><div class="nfc-slip-watermark" aria-hidden="true">${emblemSvg(c.emblem)}</div><div class="nfc-slip-head"><span class="nfc-slip-label">NFC 秘藏感应 · 临时手记</span><span class="nfc-slip-counter" data-note-counter>残页 01 / ${String(notes.length||1).padStart(2,'0')}</span></div><h2 class="nfc-slip-title">${e(c.constructionTitle||'手记仍在筹备中。')}</h2><p class="nfc-slip-lead">${e(c.constructionLead||'')}</p><div class="nfc-note-stage" aria-live="polite"><p class="nfc-note-label" data-note-label>${e(firstNote.label)}</p><p class="nfc-note-text" data-note-text>${e(firstNote.text)}</p></div><div class="nfc-slip-controls">${notes.length>1?`<button type="button" class="nfc-btn-primary" data-next-note>翻阅下一张残页 →</button>`:''}<button type="button" class="nfc-btn-ghost" data-copy-url>复制专属链接</button>${dotsHtml}</div><span class="nfc-copy-status" data-copy-url-status aria-live="polite"></span><script type="application/json" id="nfc-notes-data">${notesJson}</script></section>
+</div></div></section>
+<section class="nfc-diary"><div class="nfc-shell">${diarySectionHtml}</div></section>
+<section class="nfc-footer-band"><div class="nfc-shell"><details class="nfc-disclosure"><summary>关于这枚 NFC 专属页的后续更新</summary><p>本页面是《祀学日记》实体 NFC 周边绑定的固定隐藏入口，不会在公开导航中直接列出。正式的角色博客、寄语与日常随笔上线后，将直接在此地址持续更新，无需重新烧录或更换链接。</p></details><div class="nfc-actions-bar"><a class="nfc-back-link" href="../../dcd.html">前往《祀学日记》专题页 →</a><a class="nfc-back-link" href="../../index.html">返回彼界岛首页</a></div></div></section>
+</div>`;
+
+    fs.writeFileSync(path.join(charDir,'index.html'),nfcLayout(`${c.name} · 秘藏手记`,c.summary||c.name,'../../',body));
+  }
+  console.log(`Generated ${(nfc.characters||[]).length+1} hidden NFC pages under dist/${basePath}/.`);
+}
+
+console.log('Generated '+fs.readdirSync(out).filter(x=>x.endsWith('.html')).length+' public root pages.');

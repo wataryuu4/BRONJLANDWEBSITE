@@ -1,0 +1,778 @@
+/* DCD hidden NFC character folio styling. Layers cleanly atop portal.css + dcd.css. */
+
+.nfc-theme {
+  --nfc-paper: var(--dcd-paper, #f5f2ea);
+  --nfc-paper-deep: #eae8df;
+  --nfc-ink: var(--dcd-ink, #292c2a);
+  --nfc-muted: var(--dcd-muted, #656c65);
+  --nfc-line: var(--dcd-line, #d5d0c3);
+  --char-accent: #487863;
+  --char-accent-deep: #2f5746;
+  --char-tint: #deeee5;
+  --char-halftone: #78b59a;
+  --char-secondary: #664d7e;
+  --char-seal-bg: #345949;
+  min-block-size: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--nfc-paper);
+  color: var(--nfc-ink);
+}
+
+.nfc-theme main {
+  flex: 1;
+}
+
+.nfc-theme :focus-visible {
+  outline: 3px solid var(--char-accent);
+  outline-offset: 3px;
+}
+
+.nfc-folio {
+  --char-accent: #487863;
+  --char-accent-deep: #2f5746;
+  --char-tint: #deeee5;
+  --char-halftone: #78b59a;
+  --char-secondary: #664d7e;
+  --char-seal-bg: #345949;
+  position: relative;
+  isolation: isolate;
+}
+
+/* Archival seal strip (refined editorial replacement for caution tape) */
+.nfc-seal-strip {
+  background: var(--char-seal-bg);
+  color: #f7f4ec;
+  border-bottom: 1px solid rgba(41, 44, 42, 0.25);
+  padding-block: 0.55rem;
+  font-family: Georgia, "Times New Roman", "Microsoft YaHei", serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+}
+
+.nfc-seal-strip-inner {
+  inline-size: min(1120px, 100%);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 3.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+}
+
+.nfc-seal-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.nfc-seal-dot {
+  inline-size: 0.45rem;
+  block-size: 0.45rem;
+  border-radius: 50%;
+  background: var(--char-tint);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  flex-shrink: 0;
+}
+
+.nfc-visit-pill {
+  font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--char-seal-bg);
+  background: var(--char-tint);
+  padding: 0.15rem 0.65rem;
+  border-radius: 2px;
+  font-weight: 600;
+}
+
+/* Main editorial shell */
+.nfc-shell {
+  inline-size: min(1120px, 100%);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4.5vw, 3.5rem);
+}
+
+.nfc-hero {
+  padding-block: clamp(2rem, 5vw, 4.25rem) clamp(2.5rem, 6vw, 4.5rem);
+  background:
+    radial-gradient(circle at 86% 12%, color-mix(in srgb, var(--char-tint) 65%, transparent) 0%, transparent 45%),
+    var(--nfc-paper);
+  border-bottom: 1px solid var(--nfc-line);
+}
+
+.nfc-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.88fr) minmax(0, 1.15fr);
+  gap: clamp(1.75rem, 5vw, 4rem);
+  align-items: start;
+}
+
+/* Character portrait poster plate echoing official DeCoDiary art cards */
+.nfc-plate-wrap {
+  position: relative;
+}
+
+.nfc-plate {
+  position: relative;
+  background: var(--nfc-paper);
+  border: 1px solid var(--nfc-ink);
+  padding: clamp(0.65rem, 1.4vw, 0.95rem);
+  box-shadow: 0 18px 40px rgba(41, 44, 42, 0.09);
+}
+
+.nfc-plate-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid var(--nfc-line);
+}
+
+.nfc-plate-sig {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  color: var(--nfc-ink);
+}
+
+.nfc-plate-code {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--char-accent-deep);
+}
+
+.nfc-portrait-frame {
+  position: relative;
+  background-color: var(--char-tint);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--char-halftone) 42%, transparent) 1.25px,
+    transparent 1.25px
+  );
+  background-size: 9px 9px;
+  border: 1px solid rgba(41, 44, 42, 0.2);
+}
+
+.nfc-portrait-zoom {
+  display: block;
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  position: relative;
+  text-align: left;
+}
+
+.nfc-portrait-zoom img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 9 / 14;
+  object-fit: cover;
+  object-position: var(--portrait-pos, center 18%);
+}
+
+.nfc-portrait-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.65rem;
+  background: var(--nfc-paper);
+  border-top: 1px solid var(--nfc-line);
+  font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 0.78rem;
+  color: var(--nfc-muted);
+}
+
+.nfc-portrait-placeholder {
+  aspect-ratio: 9 / 14;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  padding: 2rem;
+  text-align: center;
+  color: var(--char-accent-deep);
+}
+
+.nfc-portrait-placeholder span {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.14em;
+}
+
+/* Angled archival ink seal stamp */
+.nfc-stamp {
+  position: absolute;
+  inset-block-end: 2.85rem;
+  inset-inline-end: -0.65rem;
+  transform: rotate(-7deg);
+  padding: 0.35rem 0.85rem;
+  border: 2px solid var(--char-accent);
+  color: var(--char-accent-deep);
+  background: rgba(245, 242, 234, 0.92);
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-weight: 700;
+  font-size: 0.86rem;
+  letter-spacing: 0.14em;
+  box-shadow: 0 4px 12px rgba(41, 44, 42, 0.08);
+  pointer-events: none;
+}
+
+.nfc-plate-badge {
+  margin-top: 0.65rem;
+  font-size: 0.78rem;
+  color: var(--char-accent-deep);
+  background: var(--char-tint);
+  border-inline-start: 3px solid var(--char-accent);
+  padding: 0.4rem 0.75rem;
+}
+
+/* Right column: character identity, dossier & interactive draft slip */
+.nfc-meta-col {
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.nfc-identity-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--nfc-line);
+  padding-bottom: 1.25rem;
+}
+
+.nfc-kicker {
+  margin: 0 0 0.5rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.76rem;
+  letter-spacing: 0.18em;
+  color: var(--char-accent-deep);
+}
+
+.nfc-name {
+  margin: 0;
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  font-size: clamp(2rem, 1.35rem + 2.4vw, 3.35rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+}
+
+.nfc-romanized {
+  margin: 0.4rem 0 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(0.85rem, 0.78rem + 0.3vw, 1rem);
+  letter-spacing: 0.2em;
+  color: var(--char-accent);
+}
+
+.nfc-role {
+  margin: 0.6rem 0 0;
+  font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 0.9rem;
+  color: var(--nfc-muted);
+}
+
+.nfc-emblem-mark {
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  flex-shrink: 0;
+  color: var(--char-accent);
+  opacity: 0.9;
+}
+
+.nfc-emblem-mark svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.nfc-summary {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.9;
+  color: var(--nfc-ink);
+  max-inline-size: 60ch;
+}
+
+.nfc-dossier {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 0.75rem 1.25rem;
+  margin: 0;
+  padding: 1rem 0;
+  border-block: 1px solid var(--nfc-line);
+}
+
+.nfc-dossier div {
+  min-inline-size: 0;
+}
+
+.nfc-dossier dt {
+  font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--nfc-muted);
+  margin-bottom: 0.25rem;
+}
+
+.nfc-dossier dd {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--nfc-ink);
+  line-height: 1.5;
+}
+
+/* Interactive sealed draft slip (the Easter egg) */
+.nfc-slip {
+  position: relative;
+  background: #fbfaf5;
+  border: 1px solid var(--nfc-line);
+  border-inline-start: 4px solid var(--char-accent);
+  padding: clamp(1.25rem, 3vw, 1.85rem);
+  box-shadow: 0 10px 28px rgba(41, 44, 42, 0.06);
+  overflow: clip;
+}
+
+.nfc-slip-watermark {
+  position: absolute;
+  inset-block-end: -1rem;
+  inset-inline-end: -0.75rem;
+  inline-size: 6.5rem;
+  block-size: 6.5rem;
+  color: var(--char-halftone);
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.nfc-slip-watermark svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.nfc-slip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.nfc-slip-label {
+  font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--char-accent-deep);
+}
+
+.nfc-slip-counter {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  color: var(--nfc-muted);
+}
+
+.nfc-slip-title {
+  margin: 0 0 0.65rem;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: clamp(1.2rem, 1rem + 0.8vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--nfc-ink);
+}
+
+.nfc-slip-lead {
+  margin: 0 0 1.15rem;
+  font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: var(--nfc-muted);
+}
+
+.nfc-note-stage {
+  position: relative;
+  border-top: 1px dashed var(--nfc-line);
+  padding-top: 1rem;
+  margin-bottom: 1.15rem;
+  min-block-size: 6.25rem;
+}
+
+.nfc-note-label {
+  margin: 0 0 0.45rem;
+  font-family: Georgia, "Noto Serif SC", serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--char-accent-deep);
+}
+
+.nfc-note-text {
+  margin: 0;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: 1rem;
+  line-height: 1.95;
+  color: var(--nfc-ink);
+}
+
+.nfc-slip-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.nfc-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: 2.75rem;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid var(--char-accent-deep);
+  background: var(--char-accent-deep);
+  color: #f7f4ec;
+  font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.nfc-btn-primary:hover {
+  background: var(--char-accent);
+  border-color: var(--char-accent);
+}
+
+.nfc-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-block-size: 2.75rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--nfc-line);
+  background: transparent;
+  color: var(--nfc-ink);
+  font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 0.86rem;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.nfc-btn-ghost:hover {
+  border-color: var(--char-accent);
+  color: var(--char-accent-deep);
+}
+
+.nfc-note-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-inline-start: auto;
+}
+
+.nfc-dot-btn {
+  inline-size: 0.65rem;
+  block-size: 0.65rem;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--char-accent);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.nfc-dot-btn[aria-current="true"] {
+  background: var(--char-accent);
+}
+
+/* Future blog / diary section */
+.nfc-diary {
+  background: var(--nfc-paper-deep);
+  border-bottom: 1px solid var(--nfc-line);
+  padding-block: clamp(2.5rem, 6vw, 4.75rem);
+}
+
+.nfc-section-head {
+  margin-bottom: 1.85rem;
+}
+
+.nfc-section-head p {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 0.45rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+  color: var(--char-accent-deep);
+}
+
+.nfc-section-head p::after {
+  content: "";
+  block-size: 1px;
+  inline-size: 4rem;
+  background: var(--char-accent);
+  opacity: 0.5;
+}
+
+.nfc-section-head h2 {
+  margin: 0;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: clamp(1.45rem, 1.15rem + 1.2vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.nfc-upcoming-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: clamp(1rem, 3vw, 1.75rem);
+}
+
+.nfc-ruled-card {
+  background: var(--nfc-paper);
+  border: 1px solid var(--nfc-line);
+  padding: clamp(1.2rem, 2.8vw, 1.65rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.nfc-ruled-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--nfc-line);
+  padding-bottom: 0.55rem;
+}
+
+.nfc-ruled-code {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  color: var(--char-accent-deep);
+}
+
+.nfc-ruled-date {
+  font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 0.75rem;
+  color: var(--char-accent-deep);
+  background: var(--char-tint);
+  padding: 0.12rem 0.55rem;
+  border-radius: 2px;
+}
+
+.nfc-ruled-card h3 {
+  margin: 0;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.nfc-ruled-card p {
+  margin: 0;
+  font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: var(--nfc-muted);
+}
+
+.nfc-ruled-lines {
+  margin-top: 0.35rem;
+  block-size: 4.5rem;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 1.45rem,
+    color-mix(in srgb, var(--nfc-line) 85%, transparent) 1.45rem,
+    color-mix(in srgb, var(--nfc-line) 85%, transparent) 1.5rem
+  );
+}
+
+/* Active blog entries (rendered automatically once entries[] is populated) */
+.nfc-entry-list {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.nfc-entry {
+  background: var(--nfc-paper);
+  border: 1px solid var(--nfc-line);
+  border-inline-start: 3px solid var(--char-accent);
+  padding: clamp(1.25rem, 3vw, 1.85rem);
+}
+
+.nfc-entry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 0.78rem;
+  color: var(--char-accent-deep);
+  margin-bottom: 0.5rem;
+}
+
+.nfc-entry h3 {
+  margin: 0 0 0.75rem;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.nfc-entry-body {
+  margin: 0;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: 0.98rem;
+  line-height: 1.95;
+  color: var(--nfc-ink);
+  white-space: pre-line;
+  max-inline-size: 70ch;
+}
+
+/* Info disclosure & return actions */
+.nfc-footer-band {
+  padding-block: clamp(2rem, 5vw, 3.5rem);
+}
+
+.nfc-disclosure {
+  border-block: 1px solid var(--nfc-line);
+  padding-block: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.nfc-disclosure summary {
+  cursor: pointer;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--nfc-ink);
+}
+
+.nfc-disclosure p {
+  margin: 0.85rem 0 0;
+  font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.85;
+  color: var(--nfc-muted);
+  max-inline-size: 68ch;
+}
+
+.nfc-actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.15rem;
+}
+
+.nfc-copy-status {
+  font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 0.82rem;
+  color: var(--char-accent-deep);
+}
+
+.nfc-back-link {
+  display: inline-block;
+  border-bottom: 1px solid var(--char-accent);
+  color: var(--char-accent-deep);
+  padding-block: 0.3rem;
+  font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 0.9rem;
+}
+
+.nfc-back-link:hover {
+  color: var(--nfc-ink);
+  border-color: var(--nfc-ink);
+}
+
+/* Quiet gate page (/nfc/) */
+.nfc-gate {
+  padding-block: clamp(4rem, 10vw, 7.5rem);
+}
+
+.nfc-gate-card {
+  max-inline-size: 40rem;
+  margin-inline: auto;
+  background: #fbfaf5;
+  border: 1px solid var(--nfc-line);
+  border-top: 4px solid #344b4b;
+  padding: clamp(1.75rem, 5vw, 3rem);
+  text-align: center;
+}
+
+.nfc-gate-card h1 {
+  margin: 0.65rem 0 1rem;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.nfc-gate-card p {
+  margin: 0 auto 1rem;
+  font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.85;
+  color: var(--nfc-muted);
+  max-inline-size: 48ch;
+}
+
+.nfc-gate-card .nfc-actions-bar {
+  justify-content: center;
+  margin-top: 1.75rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 860px) {
+  .nfc-hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nfc-plate-wrap {
+    max-inline-size: 26rem;
+    margin-inline: auto;
+    inline-size: 100%;
+  }
+
+  .nfc-stamp {
+    inset-inline-end: 0.25rem;
+    inset-block-end: 2.6rem;
+  }
+}
+
+/* Opt-in motion only when reduced motion is NOT requested */
+@media (prefers-reduced-motion: no-preference) {
+  .nfc-note-stage.is-switching {
+    animation: nfc-note-fade 0.28s ease-out;
+  }
+
+  @keyframes nfc-note-fade {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
