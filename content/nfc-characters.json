@@ -1,164 +1,64 @@
 {
-  "series": "DeCoDiary · 祀学日记",
   "nfcBasePath": "nfc",
   "gate": {
-    "title": "未感应到秘藏信物",
-    "eyebrow": "DE CODIARY · ARCHIVE GATE",
-    "lead": "这片书页仅向携带实体 NFC 信物的来访者敞开。",
-    "body": "请将支持 NFC 感应的手机轻触《祀学日记》周边信物，或通过周边附带的专属入口进入对应角色的秘藏手记。"
+    "title": "筹备中 · 秘藏入口",
+    "stamp": "立入禁止 · NFC 入口",
+    "speaker": "彼界岛 // BRONJLAND",
+    "message": "请使用支持 NFC 的设备轻触实体周边，进入对应角色的专属页面。"
   },
   "characters": [
     {
       "id": "zxy",
       "slug": "zxy-7k3m",
-      "archiveNo": "FILE 01",
       "name": "笫咲影",
       "romanized": "TSƏ QIAW JING",
-      "role": "Isle 岛转学生",
-      "status": "coming-soon",
-      "statusLabel": "角色手记筹备中 · SEALED",
       "portrait": "zxy.webp",
-      "portraitAlt": "笫咲影官方立绘卡",
-      "portraitPosition": "center 18%",
-      "portraitIsFullCard": true,
-      "summary": "来到 Isle 岛的转学生。她试着融入新的生活，并逐渐接触岛上关于仪式的传闻。",
-      "emblem": "compass",
+      "portraitAlt": "笫咲影立绘",
+      "stamp": "筹备中 · 工事中",
+      "message": "角色专属页面正在筹备中，敬请期待。",
       "theme": {
         "accent": "#487863",
         "accentDeep": "#2f5746",
         "tint": "#deeee5",
         "halftone": "#78b59a",
-        "secondary": "#664d7e",
-        "sealBg": "#345949"
+        "bandBg": "#2f5746"
       },
-      "dossier": [
-        { "label": "所属作品", "value": "《祀学日记·起：爱丽斯篇》" },
-        { "label": "信物编号", "value": "DCD-NFC-01" },
-        { "label": "专栏形态", "value": "角色寄语 · 岛屿随笔（筹备中）" }
-      ],
-      "sealStamp": "封缄 · 整理中",
-      "constructionTitle": "笔记本的这一页，还在慢慢落笔。",
-      "constructionLead": "你通过实体周边感应到了笫咲影的专属入口。正式的角色寄语与日常随笔正在整理中，届时直接通过同一枚 NFC 周边即可阅读更新，无需更换链接。",
-      "draftNotes": [
-        {
-          "label": "残页 01 · 刚到岛上时",
-          "text": "“行李箱里的记事本才翻开第一页，岛上想记下来的东西却已经比预想中多出不少……再给我一点时间整理好字迹吧。”"
-        },
-        {
-          "label": "残页 02 · 关于这枚信物",
-          "text": "“能顺着这枚信物找到这里，说明我们已经见过面了吧？等专栏正式开启，我会把之后的新发现也写在这里。”"
-        },
-        {
-          "label": "残页 03 · 暂时的约定",
-          "text": "“目录先留好空白。下次再轻触它的时候，说不定已经有第一篇完整的手记在等你了。”"
-        }
-      ],
-      "upcomingSections": [
-        { "code": "01", "title": "角色寄语", "desc": "来自笫咲影的阶段性留言与纪念日短笺。", "datePlaceholder": "待落笔" },
-        { "code": "02", "title": "岛屿随笔", "desc": "Isle 岛日常片段、观察笔记与不定期更新的幕后小记。", "datePlaceholder": "筹备中" }
-      ],
       "entries": []
     },
     {
       "id": "alice",
       "slug": "alice-9r4p",
-      "archiveNo": "FILE 02",
       "name": "爱丽斯",
       "romanized": "ALYSE BUZZ",
-      "role": "《祀学日记·起：爱丽斯篇》角色",
-      "status": "coming-soon",
-      "statusLabel": "角色手记筹备中 · SEALED",
       "portrait": "alice.webp",
-      "portraitAlt": "爱丽斯官方立绘卡",
-      "portraitPosition": "center 18%",
-      "portraitIsFullCard": true,
-      "summary": "《祀学日记·起：爱丽斯篇》核心角色。关于她与这座岛屿的故事，正等待在正篇与专属专栏中逐步展开。",
-      "emblem": "key",
+      "portraitAlt": "爱丽斯立绘",
+      "stamp": "筹备中 · 工事中",
+      "message": "角色专属页面正在筹备中，敬请期待。",
       "theme": {
         "accent": "#8c535c",
         "accentDeep": "#63363e",
         "tint": "#f0dfe3",
         "halftone": "#c98b96",
-        "secondary": "#2f4359",
-        "sealBg": "#75414a"
+        "bandBg": "#63363e"
       },
-      "dossier": [
-        { "label": "所属作品", "value": "《祀学日记·起：爱丽斯篇》" },
-        { "label": "信物编号", "value": "DCD-NFC-02" },
-        { "label": "专栏形态", "value": "角色寄语 · 岛屿随笔（筹备中）" }
-      ],
-      "sealStamp": "封缄 · 暂未拆封",
-      "constructionTitle": "这本册子还没到拆封的时候。",
-      "constructionLead": "你已成功感应到爱丽斯的专属 NFC 秘藏页。角色博客与寄语栏目正在筹备，内容上线后将直接呈现在此地址，留好这枚信物即可随时回访。",
-      "draftNotes": [
-        {
-          "label": "残页 01 · 给提前到访的你",
-          "text": "“动作倒是挺快的嘛，居然这么早就摸到这里来了。不过很遗憾，正式的日记还没写完——先别急着翻页。”"
-        },
-        {
-          "label": "残页 02 · 书页折角",
-          "text": "“既然都带着这枚信物找过来了，就先替我把这一页折个角记住吧。等哪天有空，我会把想说的话补齐的。”"
-        },
-        {
-          "label": "残页 03 · 留白",
-          "text": "“比起急着听我自言自语，不如先去岛上亲自看看？这里我会一直替你留着位置。”"
-        }
-      ],
-      "upcomingSections": [
-        { "code": "01", "title": "角色寄语", "desc": "来自爱丽斯的专属短笺与特别节点留言。", "datePlaceholder": "待拆封" },
-        { "code": "02", "title": "岛屿随笔", "desc": "不定期更新的角色视角记录与日常碎碎念。", "datePlaceholder": "筹备中" }
-      ],
       "entries": []
     },
     {
       "id": "luoxiaomeng",
       "slug": "lxm-5v2n",
-      "archiveNo": "FILE 03",
       "name": "洛小儚",
       "romanized": "LWO QIAW MƏNG",
-      "role": "《祀学日记·起：爱丽斯篇》角色",
-      "status": "coming-soon",
-      "statusLabel": "角色手记筹备中 · SEALED",
       "portrait": "lxm.webp",
-      "portraitAlt": "洛小儚官方立绘卡",
-      "portraitPosition": "center 18%",
-      "portraitIsFullCard": true,
-      "summary": "《祀学日记·起：爱丽斯篇》登场角色。专属角色手记与常态更新栏目正在筹备中，后续将在此固定地址陆续呈现。",
-      "emblem": "prism",
+      "portraitAlt": "洛小儚立绘",
+      "stamp": "筹备中 · 工事中",
+      "message": "角色专属页面正在筹备中，敬请期待。",
       "theme": {
         "accent": "#9e6134",
         "accentDeep": "#6f4120",
         "tint": "#f2e5d4",
         "halftone": "#cf9563",
-        "secondary": "#3b5261",
-        "sealBg": "#824d27"
+        "bandBg": "#6f4120"
       },
-      "dossier": [
-        { "label": "所属作品", "value": "《祀学日记·起：爱丽斯篇》" },
-        { "label": "信物编号", "value": "DCD-NFC-03" },
-        { "label": "专栏形态", "value": "角色寄语 · 岛屿随笔（筹备中）" }
-      ],
-      "sealStamp": "封缄 · 筹备中",
-      "constructionTitle": "专属书页已经留好位置，正等待着笔。",
-      "constructionLead": "你已感应到洛小儚的专属 NFC 入口。正式的角色寄语与日常随笔正在制作中，完成后将直接呈现在此固定地址，无需更换信物链接。",
-      "draftNotes": [
-        {
-          "label": "残页 01 · 预览卡片",
-          "text": "“这边还在布置桌面和整理手记呢，稍微等一等——很快就会写上第一篇正式留言。”"
-        },
-        {
-          "label": "残页 02 · 信物记录",
-          "text": "“能够触发这页的，都是带着专属信物来访的熟客吧。先在这里记下一笔，下次来时一定会有新变化。”"
-        },
-        {
-          "label": "残页 03 · 即将开启",
-          "text": "“把这一页加入书签，或者过阵子再拿手机碰一下周边看看，说不定已经悄悄更新了哦。”"
-        }
-      ],
-      "upcomingSections": [
-        { "code": "01", "title": "角色寄语", "desc": "角色专属寄语与特别日短讯。", "datePlaceholder": "待落笔" },
-        { "code": "02", "title": "岛屿随笔", "desc": "角色视角日常记录与后续常态更新内容。", "datePlaceholder": "筹备中" }
-      ],
       "entries": []
     }
   ]
