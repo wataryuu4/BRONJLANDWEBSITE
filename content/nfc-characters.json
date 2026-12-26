@@ -19,7 +19,7 @@
       "portrait": "nfc-zxy.jpg",
       "portraitAlt": "笫咲影立绘",
       "stamp": "立入禁止・鋭意制作中",
-      "message": "角色专属页面正在筹备中，敬请期待。",
+      "message": "「还没有准备好……」",
       "theme": {
         "accent": "#3f8769",
         "accentDeep": "#1f4738",
@@ -40,7 +40,7 @@
       "portrait": "nfc-alice.jpg",
       "portraitAlt": "爱丽斯立绘",
       "stamp": "立入禁止・鋭意制作中",
-      "message": "角色专属页面正在筹备中，敬请期待。",
+      "message": "「现在还不是时候」",
       "theme": {
         "accent": "#a84a5a",
         "accentDeep": "#59222d",
@@ -61,7 +61,7 @@
       "portrait": "nfc-lxm.jpg",
       "portraitAlt": "洛小儚立绘",
       "stamp": "立入禁止・鋭意制作中",
-      "message": "角色专属页面正在筹备中，敬请期待。",
+      "message": "「不给你看。」",
       "theme": {
         "accent": "#b5652a",
         "accentDeep": "#5e3112",
@@ -78,12 +78,11 @@
       "slug": "bian-4x8q",
       "number": "NO.??",
       "name": "苄",
-      "romanized": "???",
-      "portrait": "",
-      "portraitAlt": "苄 神秘剪影",
-      "silhouette": true,
+      "romanized": "BENZYL",
+      "portrait": "nfc-bian.jpg",
+      "portraitAlt": "苄 神秘剪影立绘",
       "stamp": "立入禁止・極秘調整中",
-      "message": "神秘角色专属页面正在筹备中，敬请期待。",
+      "message": "「还没轮到我吗？」",
       "theme": {
         "accent": "#625696",
         "accentDeep": "#2b2547",

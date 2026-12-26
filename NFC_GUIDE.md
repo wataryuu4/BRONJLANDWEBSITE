@@ -12,7 +12,7 @@
 | 笫咲影 | `NO.01` | `TSƏ QIAW JING` | `/nfc/zxy-7k3m/` | `https://wataryuu4.github.io/BRONJLANDWEBSITE/nfc/zxy-7k3m/` | `zxy.webp` |
 | 爱丽斯 | `NO.02` | `ALYSE BUZZ` | `/nfc/alice-9r4p/` | `https://wataryuu4.github.io/BRONJLANDWEBSITE/nfc/alice-9r4p/` | `alice.webp` |
 | 洛小儚 | `NO.03` | `LWO QIAW MƏNG` | `/nfc/lxm-5v2n/` | `https://wataryuu4.github.io/BRONJLANDWEBSITE/nfc/lxm-5v2n/` | `lxm.webp` |
-| 苄 | `NO.??` | `???` | `/nfc/bian-4x8q/` | `https://wataryuu4.github.io/BRONJLANDWEBSITE/nfc/bian-4x8q/` | 神秘剪影 |
+| 苄 | `NO.??` | `BENZYL` | `/nfc/bian-4x8q/` | `https://wataryuu4.github.io/BRONJLANDWEBSITE/nfc/bian-4x8q/` | `nfc-bian.jpg`（神秘剪影卡） |
 
 ## 二、修改文案或新增角色
 

@@ -1,4 +1,20 @@
-/* ACGN single-screen DCD NFC construction page: high-contrast caution tape, Isle seascape backdrop, tilted layered portrait & skewed Galgame dialog. */
+/* ACGN single-screen DCD NFC construction page: SIL OFL 1.1 display font (Chakra Petch) + commercial-safe Noto CJK stacks. */
+
+@font-face {
+  font-family: "Chakra Petch";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/chakra-petch-700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Chakra Petch";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/chakra-petch-700i.woff2") format("woff2");
+}
 
 *,
 *::before,
@@ -11,6 +27,9 @@ body.nfc-page {
   --nfc-ink: #181b1a;
   --nfc-muted: #525952;
   --nfc-line: #d5d0c3;
+  --nfc-font-display: "Chakra Petch", "Noto Sans SC", "Source Han Sans SC", system-ui, sans-serif;
+  --nfc-font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+  --nfc-font-sans: "Noto Sans SC", "Source Han Sans SC", system-ui, sans-serif;
   --char-accent: #3f8769;
   --char-accent-deep: #1f4738;
   --char-tint: #d7f0e4;
@@ -24,7 +43,7 @@ body.nfc-page {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  font-family: "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-family: var(--nfc-font-sans);
   color: var(--nfc-ink);
   background:
     linear-gradient(
@@ -77,9 +96,10 @@ a {
 .nfc-band-label {
   justify-self: center;
   text-align: center;
-  font-weight: 900;
-  font-size: clamp(0.72rem, 0.66rem + 0.25vw, 0.86rem);
-  letter-spacing: 0.16em;
+  font-family: var(--nfc-font-display);
+  font-weight: 700;
+  font-size: clamp(0.74rem, 0.68rem + 0.25vw, 0.88rem);
+  letter-spacing: 0.14em;
   color: #fff;
   background: rgba(18, 20, 22, 0.88);
   padding: 0.2rem 0.95rem;
@@ -123,7 +143,8 @@ a {
   inset-block-start: 50%;
   inset-inline-end: clamp(0.5rem, 6vw, 4.5rem);
   transform: translateY(-54%) rotate(-6deg);
-  font-family: "Impact", "Arial Black", "Noto Sans SC", sans-serif;
+  font-family: var(--nfc-font-display);
+  font-weight: 700;
   font-style: italic;
   font-size: clamp(5rem, 15vw, 13rem);
   line-height: 1;
@@ -278,9 +299,9 @@ a {
   color: var(--char-accent-deep);
   background: rgba(250, 248, 242, 0.95);
   padding: 0.36rem 1.15rem;
-  font-family: "Noto Serif SC", "Songti SC", "Hiragino Sans GB", serif;
+  font-family: var(--nfc-font-serif);
   font-size: 0.98rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.2em;
   transform: rotate(-4deg);
   box-shadow: 3px 3px 0 rgba(24, 27, 26, 0.2);
@@ -320,16 +341,16 @@ a {
 .nfc-speaker-inner {
   display: inline-block;
   transform: skewX(10deg);
-  font-family: "Noto Serif SC", "Hiragino Sans GB", serif;
+  font-family: var(--nfc-font-serif);
   font-size: 0.94rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.08em;
   white-space: nowrap;
 }
 
 .nfc-speaker-sub {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 0.72rem;
+  font-family: var(--nfc-font-display);
+  font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   color: var(--char-tape-stripe);
@@ -337,10 +358,11 @@ a {
 }
 
 .nfc-message {
-  margin: 0 0 1.2rem;
-  font-family: "Noto Serif SC", "Songti SC", "Hiragino Sans GB", serif;
-  font-size: clamp(1.04rem, 0.94rem + 0.38vw, 1.22rem);
+  margin: 0 0 1.25rem;
+  font-family: var(--nfc-font-serif);
+  font-size: clamp(1.12rem, 1rem + 0.45vw, 1.32rem);
   font-weight: 500;
+  letter-spacing: 0.06em;
   line-height: 1.85;
   color: var(--nfc-ink);
 }
@@ -348,9 +370,10 @@ a {
 .nfc-tbc {
   margin: 0;
   text-align: end;
-  font-family: "Impact", "Arial Black", "Noto Sans SC", sans-serif;
+  font-family: var(--nfc-font-display);
+  font-weight: 700;
   font-style: italic;
-  font-size: clamp(1.05rem, 0.95rem + 0.45vw, 1.32rem);
+  font-size: clamp(1.08rem, 0.96rem + 0.45vw, 1.34rem);
   letter-spacing: 0.1em;
   color: var(--char-tbc);
   text-shadow:

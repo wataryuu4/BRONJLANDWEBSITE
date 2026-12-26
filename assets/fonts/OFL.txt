@@ -1,0 +1,6 @@
+Chakra Petch (chakra-petch-700.woff2, chakra-petch-700i.woff2)
+Copyright (c) 2018, Cadson Demak (info@cadsondemak.com)
+
+Licensed under the SIL Open Font License, Version 1.1.
+This license permits free personal and commercial use, embedding, bundling, and redistribution (as long as the font software itself is not sold on its own).
+Full license text: https://openfontlicense.org/open-font-license-official-text/

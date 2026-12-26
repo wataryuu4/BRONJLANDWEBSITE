@@ -49,6 +49,8 @@ fs.mkdirSync(path.join(out,'assets'),{recursive:true});for(const f of ['portal.c
 // Preserve local image assets when building from the existing Pages repository.
 const imageSource=path.join(root,"assets");
 if(fs.existsSync(imageSource))for(const name of fs.readdirSync(imageSource)){if(/\.(png|webp|jpe?g|svg)$/i.test(name))fs.copyFileSync(path.join(imageSource,name),path.join(out,"assets",name));}
+const fontSource=path.join(root,"assets","fonts");
+if(fs.existsSync(fontSource)){fs.mkdirSync(path.join(out,"assets","fonts"),{recursive:true});for(const name of fs.readdirSync(fontSource)){if(/\.(woff2?|ttf|otf|txt)$/i.test(name))fs.copyFileSync(path.join(fontSource,name),path.join(out,"assets","fonts",name));}}
 
 // Minimal single-screen hidden DCD NFC pages (unlinked from public pages, noindex/nofollow).
 const nfcConfigPath=path.join(root,'content/nfc-characters.json');
