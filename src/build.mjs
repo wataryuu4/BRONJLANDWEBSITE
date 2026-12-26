@@ -59,13 +59,18 @@ if(fs.existsSync(nfcConfigPath)){
   fs.rmSync(nfcOut,{recursive:true,force:true});
   fs.mkdirSync(nfcOut,{recursive:true});
 
-  const nfcLayout=(title,desc,prefix,styleVars,topLabel,bottomLabel,body)=>`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="text-scale" content="scale"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#2f5746"><meta name="description" content="${e(desc)}"><title>${e(title)} · 彼界岛 Bronjland</title><link rel="icon" href="${prefix}assets/mark.png"><link rel="stylesheet" href="${prefix}assets/nfc.css"></head><body class="nfc-page" style="${styleVars}"><div class="nfc-band"><span class="nfc-band-label">${e(topLabel)}</span><a class="nfc-band-link" href="${prefix}dcd.html">← 返回官网</a></div><main id="main" class="nfc-stage">${body}</main><div class="nfc-band"><span class="nfc-band-label">${e(bottomLabel)}</span><a class="nfc-band-link" href="${prefix}index.html">彼界岛 Bronjland</a></div></body></html>`;
+  const topTape=nfc.topTape||'UNDER CONSTRUCTION // サイト工事中';
+  const bottomTape=nfc.bottomTape||'TO BE CONTINUED // 敬请期待・公開予定';
+
+  const silhouetteSvg=`<div class="nfc-silhouette" role="img" aria-label="神秘角色剪影"><span class="nfc-sil-sig">DeCoDiary.</span><svg class="nfc-sil-svg" viewBox="0 0 260 360" fill="none" aria-hidden="true"><defs><linearGradient id="silRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c9bff5" stop-opacity="0.82"/><stop offset="55%" stop-color="#8b7fc2" stop-opacity="0.32"/><stop offset="100%" stop-color="#27223e" stop-opacity="0"/></linearGradient></defs><path d="M130 46c-27 0-48 18-53 45-3 17-3 36-8 55-4 16-14 31-24 44 10-2 20-7 27-15 2 18 8 33 17 42-2 10-1 19 0 27-26 9-47 26-57 52-5 15-8 36-9 64h214c-1-28-4-49-9-64-10-26-31-43-57-52 1-8 2-17 0-27 9-9 15-24 17-42 7 8 17 13 27 15-10-13-20-28-24-44-5-19-5-38-8-55-5-27-26-45-53-45z" fill="#13101f" stroke="url(#silRim)" stroke-width="2.4" stroke-linejoin="round"/><path d="M106 86c8-13 20-20 33-20 11 0 22 6 29 17-9-3-18-4-27-3-12 1-24 3-35 6z" fill="#322a52" opacity="0.5"/><path d="M90 245l40 28 40-28" stroke="#a89ee0" stroke-opacity="0.32" stroke-width="2" fill="none"/></svg><span class="nfc-sil-qmark" aria-hidden="true">???</span></div>`;
+
+  const nfcLayout=(title,desc,prefix,styleVars,topLabel,bottomLabel,body)=>`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="text-scale" content="scale"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#192320"><meta name="description" content="${e(desc)}"><title>${e(title)} · 彼界岛 Bronjland</title><link rel="icon" href="${prefix}assets/mark.png"><link rel="stylesheet" href="${prefix}assets/nfc.css"></head><body class="nfc-page" style="${styleVars}"><div class="nfc-band"><span class="nfc-band-spacer" aria-hidden="true"></span><span class="nfc-band-label">${e(topLabel)}</span><a class="nfc-band-link" href="${prefix}dcd.html">← 官网</a></div><main id="main" class="nfc-stage">${body}</main><div class="nfc-band"><span class="nfc-band-spacer" aria-hidden="true"></span><span class="nfc-band-label">${e(bottomLabel)}</span><a class="nfc-band-link" href="${prefix}index.html">彼界岛</a></div></body></html>`;
 
   // Quiet single-screen gate page at /nfc/ (links to zero character slugs)
   const gate=nfc.gate||{};
-  const gateStyle=`--char-accent:#344b4b;--char-accent-deep:#263b40;--char-tint:#dde4e2;--char-halftone:#8fa3a0;--char-band-bg:#263b40;`;
-  const gateBody=`<div class="nfc-gate-layout"><h1 class="sr-only">${e(gate.title||'秘藏入口')}</h1><div class="nfc-stamp">${e(gate.stamp||'立入禁止 · NFC 入口')}</div><section class="nfc-dialog" aria-label="秘藏入口提示"><div class="nfc-speaker">${e(gate.speaker||'彼界岛 // BRONJLAND')}</div><p class="nfc-message">${e(gate.message||'')}</p><div class="nfc-gate-actions"><a class="nfc-btn" href="../dcd.html">前往《祀学日记》</a><a class="nfc-btn outline" href="../index.html">返回首页</a></div></section></div>`;
-  fs.writeFileSync(path.join(nfcOut,'index.html'),nfcLayout(gate.title||'秘藏入口',gate.message||'祀学日记 NFC 入口','../',gateStyle,'DE CODIARY // NFC GATE','BRONJLAND // 敬请期待',gateBody));
+  const gateStyle=`--char-accent:#356b73;--char-accent-deep:#1a3c42;--char-tint:#d5eaed;--char-halftone:#6caab3;--char-band-bg:#142226;--char-tape-stripe:#7bc4cf;--char-tbc:#1f5861;`;
+  const gateBody=`<span class="nfc-bg-mark" aria-hidden="true">NFC</span><div class="nfc-gate-layout"><h1 class="sr-only">${e(gate.title||'秘藏入口')}</h1><div class="nfc-stamp">${e(gate.stamp||'立入禁止 · NFC 入口')}</div><section class="nfc-dialog" aria-label="秘藏入口提示"><div class="nfc-speaker"><span class="nfc-speaker-inner">${e(gate.speaker||'彼界岛 // BRONJLAND')}</span></div><p class="nfc-message">${e(gate.message||'')}</p><div class="nfc-gate-actions"><a class="nfc-btn" href="../dcd.html">前往《祀学日记》</a><a class="nfc-btn outline" href="../index.html">返回首页</a></div></section></div>`;
+  fs.writeFileSync(path.join(nfcOut,'index.html'),nfcLayout(gate.title||'秘藏入口',gate.message||'祀学日记 NFC 入口','../',gateStyle,'DE CODIARY // サイト工事中',bottomTape,gateBody));
 
   // Minimal single-screen character pages at /nfc/<slug>/
   for(const c of nfc.characters||[]){
@@ -73,22 +78,22 @@ if(fs.existsSync(nfcConfigPath)){
     const charDir=path.join(nfcOut,slug);
     fs.mkdirSync(charDir,{recursive:true});
     const t=c.theme||{};
-    const styleVars=`--char-accent:${e(t.accent||'#487863')};--char-accent-deep:${e(t.accentDeep||'#2f5746')};--char-tint:${e(t.tint||'#deeee5')};--char-halftone:${e(t.halftone||'#78b59a')};--char-band-bg:${e(t.bandBg||t.accentDeep||'#2f5746')};`;
+    const styleVars=`--char-accent:${e(t.accent||'#3f8769')};--char-accent-deep:${e(t.accentDeep||'#1f4738')};--char-tint:${e(t.tint||'#d7f0e4')};--char-halftone:${e(t.halftone||'#6ec29e')};--char-band-bg:${e(t.bandBg||'#192320')};--char-tape-stripe:${e(t.tapeStripe||'#6ed1a7')};--char-tbc:${e(t.tbcColor||t.accent||'#286e51')};`;
     const entries=Array.isArray(c.entries)?c.entries:[];
     const hasEntries=c.status==='active'&&entries.length>0;
 
-    const portraitHtml=c.portrait
-      ? `<figure class="nfc-portrait-card"><div class="nfc-portrait-inner"><img src="../../${asset(c.portrait)}" alt="${e(c.portraitAlt||c.name)}" width="900" height="1400" fetchpriority="high" decoding="async"></div></figure>`
-      : `<figure class="nfc-portrait-card"><div class="nfc-portrait-inner"><div class="nfc-portrait-placeholder"><span>${e(c.romanized||c.name)}</span></div></div></figure>`;
+    const portraitHtml=(c.silhouette||!c.portrait)
+      ? `<figure class="nfc-portrait-card"><div class="nfc-portrait-inner">${silhouetteSvg}</div></figure>`
+      : `<figure class="nfc-portrait-card"><div class="nfc-portrait-inner"><img src="../../${asset(c.portrait)}" alt="${e(c.portraitAlt||c.name)}" width="900" height="1400" fetchpriority="high" decoding="async"></div></figure>`;
 
     const entriesHtml=hasEntries
       ? `<div class="nfc-entries">${entries.map(en=>`<article class="nfc-entry">${en.date?`<time datetime="${e(en.date)}">${e(en.date)}</time>`:''}<h2>${e(en.title)}</h2><p>${e(en.body)}</p></article>`).join('')}</div>`
       : `<p class="nfc-tbc">To Be Continued ▶▶</p>`;
 
     const speakerSub=c.romanized?` <span class="nfc-speaker-sub">// ${e(c.romanized)}</span>`:'';
-    const body=`<div class="nfc-card-layout">${portraitHtml}<div class="nfc-dialog-col"><h1 class="sr-only">${e(c.name)}</h1><div class="nfc-stamp">${e(c.stamp||'筹备中 · 工事中')}</div><section class="nfc-dialog" aria-label="${e(c.name)} 筹备中提示"><div class="nfc-speaker">${e(c.name)}${speakerSub}</div><p class="nfc-message">${e(c.message||'角色专属页面正在筹备中，敬请期待。')}</p>${entriesHtml}</section></div></div>`;
+    const body=`<span class="nfc-bg-mark" aria-hidden="true">${e(c.number||'')}</span><div class="nfc-card-layout">${portraitHtml}<div class="nfc-dialog-col"><h1 class="sr-only">${e(c.name)}</h1><div class="nfc-stamp">${e(c.stamp||'立入禁止・鋭意制作中')}</div><section class="nfc-dialog" aria-label="${e(c.name)} 筹备中提示"><div class="nfc-speaker"><span class="nfc-speaker-inner">${e(c.name)}${speakerSub}</span></div><p class="nfc-message">${e(c.message||'角色专属页面正在筹备中，敬请期待。')}</p>${entriesHtml}</section></div></div>`;
 
-    fs.writeFileSync(path.join(charDir,'index.html'),nfcLayout(`${c.name} · 筹备中`,c.message||c.name,'../../',styleVars,'UNDER CONSTRUCTION // 工事中','TO BE CONTINUED // 敬请期待',body));
+    fs.writeFileSync(path.join(charDir,'index.html'),nfcLayout(`${c.name} · 工事中`,c.message||c.name,'../../',styleVars,topTape,bottomTape,body));
   }
   console.log(`Generated ${(nfc.characters||[]).length+1} hidden NFC pages under dist/${basePath}/.`);
 }

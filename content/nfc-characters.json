@@ -1,5 +1,8 @@
 {
   "nfcBasePath": "nfc",
+  "background": "isle-sea.jpg",
+  "topTape": "UNDER CONSTRUCTION // サイト工事中",
+  "bottomTape": "TO BE CONTINUED // 敬请期待・公開予定",
   "gate": {
     "title": "筹备中 · 秘藏入口",
     "stamp": "立入禁止 · NFC 入口",
@@ -10,54 +13,85 @@
     {
       "id": "zxy",
       "slug": "zxy-7k3m",
+      "number": "NO.01",
       "name": "笫咲影",
       "romanized": "TSƏ QIAW JING",
       "portrait": "zxy.webp",
       "portraitAlt": "笫咲影立绘",
-      "stamp": "筹备中 · 工事中",
+      "stamp": "立入禁止・鋭意制作中",
       "message": "角色专属页面正在筹备中，敬请期待。",
       "theme": {
-        "accent": "#487863",
-        "accentDeep": "#2f5746",
-        "tint": "#deeee5",
-        "halftone": "#78b59a",
-        "bandBg": "#2f5746"
+        "accent": "#3f8769",
+        "accentDeep": "#1f4738",
+        "tint": "#d7f0e4",
+        "halftone": "#6ec29e",
+        "bandBg": "#192320",
+        "tapeStripe": "#6ed1a7",
+        "tbcColor": "#286e51"
       },
       "entries": []
     },
     {
       "id": "alice",
       "slug": "alice-9r4p",
+      "number": "NO.02",
       "name": "爱丽斯",
       "romanized": "ALYSE BUZZ",
       "portrait": "alice.webp",
       "portraitAlt": "爱丽斯立绘",
-      "stamp": "筹备中 · 工事中",
+      "stamp": "立入禁止・鋭意制作中",
       "message": "角色专属页面正在筹备中，敬请期待。",
       "theme": {
-        "accent": "#8c535c",
-        "accentDeep": "#63363e",
-        "tint": "#f0dfe3",
-        "halftone": "#c98b96",
-        "bandBg": "#63363e"
+        "accent": "#a84a5a",
+        "accentDeep": "#59222d",
+        "tint": "#f4dde2",
+        "halftone": "#d98998",
+        "bandBg": "#24191c",
+        "tapeStripe": "#e68899",
+        "tbcColor": "#963547"
       },
       "entries": []
     },
     {
       "id": "luoxiaomeng",
       "slug": "lxm-5v2n",
+      "number": "NO.03",
       "name": "洛小儚",
       "romanized": "LWO QIAW MƏNG",
       "portrait": "lxm.webp",
       "portraitAlt": "洛小儚立绘",
-      "stamp": "筹备中 · 工事中",
+      "stamp": "立入禁止・鋭意制作中",
       "message": "角色专属页面正在筹备中，敬请期待。",
       "theme": {
-        "accent": "#9e6134",
-        "accentDeep": "#6f4120",
-        "tint": "#f2e5d4",
-        "halftone": "#cf9563",
-        "bandBg": "#6f4120"
+        "accent": "#b5652a",
+        "accentDeep": "#5e3112",
+        "tint": "#f5e4cf",
+        "halftone": "#df9b60",
+        "bandBg": "#241b15",
+        "tapeStripe": "#efb16b",
+        "tbcColor": "#a8561b"
+      },
+      "entries": []
+    },
+    {
+      "id": "bian",
+      "slug": "bian-4x8q",
+      "number": "NO.??",
+      "name": "苄",
+      "romanized": "???",
+      "portrait": "",
+      "portraitAlt": "苄 神秘剪影",
+      "silhouette": true,
+      "stamp": "立入禁止・極秘調整中",
+      "message": "神秘角色专属页面正在筹备中，敬请期待。",
+      "theme": {
+        "accent": "#625696",
+        "accentDeep": "#2b2547",
+        "tint": "#e3dff2",
+        "halftone": "#8b7fc2",
+        "bandBg": "#1a1826",
+        "tapeStripe": "#a89ee0",
+        "tbcColor": "#53458c"
       },
       "entries": []
     }

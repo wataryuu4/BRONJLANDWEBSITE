@@ -1,4 +1,4 @@
-/* Minimal single-screen DCD NFC construction page (no header/footer, no scrolling on standard viewports). */
+/* ACGN single-screen DCD NFC construction page: high-contrast caution tape, Isle seascape backdrop, tilted layered portrait & skewed Galgame dialog. */
 
 *,
 *::before,
@@ -8,28 +8,35 @@
 
 body.nfc-page {
   --nfc-paper: #f5f2ea;
-  --nfc-card: #fbfaf5;
-  --nfc-ink: #292c2a;
-  --nfc-muted: #656c65;
+  --nfc-ink: #181b1a;
+  --nfc-muted: #525952;
   --nfc-line: #d5d0c3;
-  --char-accent: #487863;
-  --char-accent-deep: #2f5746;
-  --char-tint: #deeee5;
-  --char-halftone: #78b59a;
-  --char-band-bg: #2f5746;
+  --char-accent: #3f8769;
+  --char-accent-deep: #1f4738;
+  --char-tint: #d7f0e4;
+  --char-halftone: #6ec29e;
+  --char-band-bg: #192320;
+  --char-tape-stripe: #6ed1a7;
+  --char-tbc: #286e51;
 
   margin: 0;
   min-block-size: 100dvh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  font-family: "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif;
+  font-family: "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
   color: var(--nfc-ink);
   background:
-    radial-gradient(circle at 82% 18%, color-mix(in srgb, var(--char-tint) 62%, transparent) 0%, transparent 48%),
-    radial-gradient(circle at 14% 84%, color-mix(in srgb, var(--char-tint) 42%, transparent) 0%, transparent 44%),
+    linear-gradient(
+      140deg,
+      rgba(245, 242, 234, 0.54) 0%,
+      color-mix(in srgb, var(--char-tint) 36%, rgba(16, 45, 56, 0.22)) 55%,
+      rgba(16, 45, 56, 0.42) 100%
+    ),
+    url("isle-sea.jpg") center / cover no-repeat,
     var(--nfc-paper);
   line-height: 1.6;
+  overflow-x: clip;
 }
 
 a {
@@ -38,79 +45,146 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--char-accent);
+  outline: 3px solid var(--char-tape-stripe);
   outline-offset: 3px;
 }
 
-/* Top & bottom slim archival ribbon (refined DCD counterpart to caution tape) */
+/* High-contrast centered multilingual caution tape */
 .nfc-band {
-  min-block-size: 2.25rem;
-  padding: 0.45rem clamp(1rem, 3vw, 2rem);
-  background:
-    repeating-linear-gradient(
-      -45deg,
-      rgba(255, 255, 255, 0.065) 0 12px,
-      transparent 12px 24px
-    ),
-    var(--char-band-bg);
-  color: #f5f2ea;
-  border-block: 1px solid rgba(41, 44, 42, 0.18);
-  display: flex;
+  position: relative;
+  z-index: 3;
+  min-block-size: 2.55rem;
+  padding: 0.35rem clamp(0.75rem, 2.5vw, 1.75rem);
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--char-tape-stripe),
+    var(--char-tape-stripe) 18px,
+    var(--char-band-bg) 18px,
+    var(--char-band-bg) 36px
+  );
+  border-block: 2px solid #121414;
+  box-shadow: 0 4px 16px rgba(10, 14, 18, 0.32);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 1.25rem;
-  font-family: Georgia, "Times New Roman", "Microsoft YaHei", serif;
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
+  gap: 0.65rem;
+}
+
+.nfc-band-spacer {
+  min-inline-size: 0;
 }
 
 .nfc-band-label {
+  justify-self: center;
+  text-align: center;
+  font-weight: 900;
+  font-size: clamp(0.72rem, 0.66rem + 0.25vw, 0.86rem);
+  letter-spacing: 0.16em;
+  color: #fff;
+  background: rgba(18, 20, 22, 0.88);
+  padding: 0.2rem 0.95rem;
+  border-inline: 3px solid var(--char-tape-stripe);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .nfc-band-link {
+  justify-self: end;
   white-space: nowrap;
-  font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
+  font-weight: 700;
   letter-spacing: 0.06em;
-  color: #f5f2ea;
-  opacity: 0.9;
-  border-bottom: 1px solid rgba(245, 242, 234, 0.45);
-  padding-bottom: 1px;
-  transition: opacity 0.2s ease, border-color 0.2s ease;
+  color: #f7f4ec;
+  background: rgba(18, 20, 22, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 0.16rem 0.65rem;
+  border-radius: 2px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .nfc-band-link:hover {
-  opacity: 1;
-  border-color: #f5f2ea;
+  background: rgba(18, 20, 22, 0.96);
+  border-color: var(--char-tape-stripe);
 }
 
-/* Centered main stage */
+/* Centered main stage with subtle oversized archive watermark */
 .nfc-stage {
+  position: relative;
   flex: 1;
   display: grid;
   place-items: center;
   padding: clamp(1rem, 3.2vw, 2.25rem);
+  isolation: isolate;
+  overflow: clip;
+}
+
+.nfc-bg-mark {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: clamp(0.5rem, 6vw, 4.5rem);
+  transform: translateY(-54%) rotate(-6deg);
+  font-family: "Impact", "Arial Black", "Noto Sans SC", sans-serif;
+  font-style: italic;
+  font-size: clamp(5rem, 15vw, 13rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: rgba(255, 255, 255, 0.22);
+  -webkit-text-stroke: 2px color-mix(in srgb, var(--char-band-bg) 32%, transparent);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
 }
 
 .nfc-card-layout {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: auto minmax(0, 34rem);
   align-items: center;
   justify-content: center;
-  gap: clamp(1.5rem, 4.5vw, 3.5rem);
-  inline-size: min(100%, 62rem);
+  gap: clamp(1.75rem, 5vw, 4rem);
+  inline-size: min(100%, 64rem);
 }
 
-/* Framed official character portrait card */
+/* Dynamic tilted layered portrait card with masking tape */
 .nfc-portrait-card {
+  position: relative;
   margin: 0;
   background: var(--nfc-paper);
-  border: 1px solid var(--nfc-ink);
-  padding: 0.5rem;
-  box-shadow: 0 14px 32px rgba(41, 44, 42, 0.1);
+  border: 2px solid var(--nfc-ink);
+  padding: 0.48rem;
+  transform: rotate(-3deg);
+  box-shadow: 0 18px 34px rgba(16, 24, 30, 0.26);
+  isolation: isolate;
+}
+
+/* Offset comic-poster backing plate */
+.nfc-portrait-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--char-tape-stripe);
+  background-image: radial-gradient(rgba(24, 27, 26, 0.22) 1.25px, transparent 1.25px);
+  background-size: 8px 8px;
+  border: 1.5px solid var(--nfc-ink);
+  transform: translate(11px, 10px) rotate(5.5deg);
+  z-index: -1;
+}
+
+/* Translucent diagonal masking tape pinning the card */
+.nfc-portrait-card::after {
+  content: "";
+  position: absolute;
+  inset-block-start: -0.65rem;
+  inset-inline-start: 50%;
+  inline-size: 5.5rem;
+  block-size: 1.35rem;
+  background: rgba(247, 243, 232, 0.8);
+  border: 1px solid rgba(41, 44, 42, 0.2);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+  transform: translateX(-50%) rotate(5deg);
+  pointer-events: none;
+  z-index: 2;
 }
 
 .nfc-portrait-inner {
@@ -120,12 +194,13 @@ a {
     transparent 1.25px
   );
   background-size: 9px 9px;
-  border: 1px solid rgba(41, 44, 42, 0.2);
+  border: 1px solid rgba(24, 27, 26, 0.25);
+  overflow: clip;
 }
 
 .nfc-portrait-inner img {
   display: block;
-  block-size: clamp(16rem, 58dvh, 29rem);
+  block-size: clamp(15.5rem, 54dvh, 27.5rem);
   inline-size: auto;
   max-inline-size: 100%;
   aspect-ratio: 9 / 14;
@@ -133,81 +208,139 @@ a {
   object-position: center 18%;
 }
 
-.nfc-portrait-placeholder {
-  block-size: clamp(16rem, 58dvh, 29rem);
+/* Mysterious anime silhouette card (for unrevealed characters like 苄) */
+.nfc-silhouette {
+  position: relative;
+  block-size: clamp(15.5rem, 54dvh, 27.5rem);
   aspect-ratio: 9 / 14;
   display: grid;
-  place-items: center;
-  padding: 1.5rem;
-  text-align: center;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 1rem;
-  letter-spacing: 0.16em;
-  color: var(--char-accent-deep);
+  grid-template-rows: auto 1fr;
+  background:
+    radial-gradient(circle at 72% 24%, color-mix(in srgb, var(--char-tape-stripe) 38%, transparent) 0%, transparent 52%),
+    radial-gradient(color-mix(in srgb, var(--char-tape-stripe) 28%, transparent) 1.25px, transparent 1.25px),
+    linear-gradient(165deg, #27223e 0%, #171425 58%, #0f0d19 100%);
+  background-size: auto, 9px 9px, auto;
+  color: #e6e1f7;
+  overflow: clip;
 }
 
-/* Right side: stamp + dialog box */
+.nfc-sil-sig {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: rgba(230, 225, 247, 0.78);
+  padding: 0.5rem 0.65rem 0;
+  z-index: 2;
+}
+
+.nfc-sil-svg {
+  position: absolute;
+  inset: auto 0 0 0;
+  inline-size: 100%;
+  block-size: 86%;
+  display: block;
+  z-index: 1;
+}
+
+.nfc-sil-qmark {
+  position: absolute;
+  inset-block-end: 10%;
+  inset-inline-start: 8%;
+  font-family: "Impact", "Arial Black", sans-serif;
+  font-style: italic;
+  font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, var(--char-tape-stripe) 86%, #fff);
+  text-shadow: 3px 3px 0 rgba(16, 13, 28, 0.9);
+  transform: rotate(-10deg);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Right side: double-line tilted stamp + skewed Galgame dialog box */
 .nfc-dialog-col {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1.75rem;
+  gap: 2rem;
   min-inline-size: 0;
   inline-size: 100%;
 }
 
 .nfc-stamp {
+  position: relative;
+  z-index: 2;
   display: inline-block;
-  border: 2px solid var(--char-accent);
+  border: 2.5px solid var(--char-accent);
+  outline: 1px solid var(--char-accent);
+  outline-offset: 3px;
   color: var(--char-accent-deep);
-  background: color-mix(in srgb, var(--char-tint) 65%, var(--nfc-paper));
-  padding: 0.35rem 1.05rem;
-  font-size: 0.92rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  transform: rotate(-3deg);
-  box-shadow: 0 4px 12px rgba(41, 44, 42, 0.06);
+  background: rgba(250, 248, 242, 0.95);
+  padding: 0.36rem 1.15rem;
+  font-family: "Noto Serif SC", "Songti SC", "Hiragino Sans GB", serif;
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  transform: rotate(-4deg);
+  box-shadow: 3px 3px 0 rgba(24, 27, 26, 0.2);
 }
 
-/* Galgame-style archival notice box */
+/* Frosted archival Galgame dialog box with hard graphic shadow */
 .nfc-dialog {
   position: relative;
   inline-size: 100%;
-  background: var(--nfc-card);
-  border: 1.5px solid var(--char-accent);
-  padding: clamp(1.6rem, 3.2vw, 2.2rem) clamp(1.25rem, 3vw, 2rem) clamp(1.15rem, 2.4vw, 1.5rem);
-  box-shadow: 0 12px 30px rgba(41, 44, 42, 0.07);
+  background:
+    radial-gradient(
+      color-mix(in srgb, var(--char-halftone) 26%, transparent) 1.25px,
+      transparent 1.25px
+    ) right top / 10px 10px no-repeat,
+    rgba(250, 248, 242, 0.92);
+  backdrop-filter: blur(10px);
+  border: 2px solid var(--nfc-ink);
+  padding: clamp(1.85rem, 3.2vw, 2.35rem) clamp(1.3rem, 3vw, 2.1rem) clamp(1.2rem, 2.4vw, 1.55rem);
+  box-shadow: 7px 7px 0 var(--char-band-bg), 0 16px 32px rgba(16, 24, 30, 0.22);
 }
 
+/* Skewed anime speaker nameplate */
 .nfc-speaker {
   position: absolute;
-  inset-block-start: -0.95rem;
-  inset-inline-start: 1.25rem;
+  inset-block-start: -1.12rem;
+  inset-inline-start: 1.1rem;
   background: var(--char-band-bg);
-  color: #f5f2ea;
-  padding: 0.22rem 0.95rem;
-  font-family: "Noto Serif SC", Georgia, serif;
-  font-size: 0.88rem;
-  font-weight: 600;
+  color: #f7f4ec;
+  border: 1.5px solid #121414;
+  border-inline-start: 5px solid var(--char-tape-stripe);
+  padding: 0.26rem 1.1rem;
+  transform: skewX(-10deg);
+  box-shadow: 3px 3px 0 rgba(24, 27, 26, 0.22);
+  max-inline-size: calc(100% - 2.2rem);
+}
+
+.nfc-speaker-inner {
+  display: inline-block;
+  transform: skewX(10deg);
+  font-family: "Noto Serif SC", "Hiragino Sans GB", serif;
+  font-size: 0.94rem;
+  font-weight: 800;
   letter-spacing: 0.08em;
-  border-radius: 2px;
-  max-inline-size: calc(100% - 2.5rem);
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .nfc-speaker-sub {
   font-family: Georgia, "Times New Roman", serif;
   font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  opacity: 0.86;
-  margin-inline-start: 0.35rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--char-tape-stripe);
+  margin-inline-start: 0.45rem;
 }
 
 .nfc-message {
-  margin: 0 0 1.15rem;
-  font-size: clamp(1rem, 0.92rem + 0.35vw, 1.18rem);
+  margin: 0 0 1.2rem;
+  font-family: "Noto Serif SC", "Songti SC", "Hiragino Sans GB", serif;
+  font-size: clamp(1.04rem, 0.94rem + 0.38vw, 1.22rem);
+  font-weight: 500;
   line-height: 1.85;
   color: var(--nfc-ink);
 }
@@ -215,15 +348,17 @@ a {
 .nfc-tbc {
   margin: 0;
   text-align: end;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Impact", "Arial Black", "Noto Sans SC", sans-serif;
   font-style: italic;
-  font-weight: 700;
-  font-size: 0.95rem;
+  font-size: clamp(1.05rem, 0.95rem + 0.45vw, 1.32rem);
   letter-spacing: 0.1em;
-  color: var(--char-accent-deep);
+  color: var(--char-tbc);
+  text-shadow:
+    1px 1px 0 rgba(255, 255, 255, 0.9),
+    2px 2px 0 color-mix(in srgb, var(--char-tape-stripe) 65%, transparent);
 }
 
-/* Optional active blog entries container (used when user switches status to "active") */
+/* Optional active blog entries container (used once status switches to "active") */
 .nfc-entries {
   margin-top: 1rem;
   border-top: 1px solid var(--nfc-line);
@@ -235,12 +370,11 @@ a {
 .nfc-entry h2 {
   margin: 0 0 0.25rem;
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .nfc-entry time {
   display: block;
-  font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
   font-size: 0.75rem;
   color: var(--nfc-muted);
   margin-bottom: 0.2rem;
@@ -248,17 +382,19 @@ a {
 
 .nfc-entry p {
   margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.7;
+  font-size: 0.94rem;
+  line-height: 1.75;
   white-space: pre-line;
 }
 
 /* Quiet gate page (/nfc/) */
 .nfc-gate-layout {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.75rem;
+  gap: 2rem;
   inline-size: min(100%, 34rem);
 }
 
@@ -273,31 +409,28 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.5rem 1.05rem;
-  font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  padding: 0.5rem 1.15rem;
   font-size: 0.86rem;
+  font-weight: 700;
   border-radius: 2px;
-  border: 1px solid var(--char-band-bg);
+  border: 2px solid var(--nfc-ink);
   background: var(--char-band-bg);
-  color: #f5f2ea;
-  transition: opacity 0.2s ease;
+  color: #f7f4ec;
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--char-tape-stripe) 75%, #000);
+  transition: transform 0.15s ease, opacity 0.2s ease;
 }
 
 .nfc-btn:hover {
-  opacity: 0.88;
+  opacity: 0.92;
+  transform: translate(-1px, -1px);
 }
 
 .nfc-btn.outline {
-  background: transparent;
-  color: var(--char-band-bg);
-  border-color: var(--nfc-line);
+  background: rgba(250, 248, 242, 0.95);
+  color: var(--nfc-ink);
+  box-shadow: 3px 3px 0 rgba(24, 27, 26, 0.18);
 }
 
-.nfc-btn.outline:hover {
-  border-color: var(--char-band-bg);
-}
-
-/* Visually hidden heading for single-screen minimalism while keeping semantic h1 */
 .sr-only {
   position: absolute;
   inline-size: 1px;
@@ -310,27 +443,95 @@ a {
   border: 0;
 }
 
-/* Mobile single-screen tuning (fits comfortably inside 390x844 with zero scrolling) */
+/* Mobile single-screen tuning (strictly fits inside 390x844 with zero scrolling & zero horizontal overflow) */
 @media (max-width: 759px) {
+  .nfc-band {
+    grid-template-columns: 1fr auto;
+    padding-inline: 0.65rem;
+    min-block-size: 2.3rem;
+  }
+
+  .nfc-band-spacer {
+    display: none;
+  }
+
+  .nfc-band-label {
+    justify-self: start;
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    padding: 0.16rem 0.55rem;
+    border-inline-width: 2px;
+  }
+
+  .nfc-band-link {
+    font-size: 0.68rem;
+    padding: 0.14rem 0.45rem;
+  }
+
+  .nfc-stage {
+    padding: 1rem 1.15rem;
+  }
+
+  .nfc-bg-mark {
+    display: none;
+  }
+
   .nfc-card-layout {
     grid-template-columns: 1fr;
     justify-items: center;
-    gap: 1.35rem;
-    max-inline-size: 24rem;
+    gap: 1.55rem;
+    max-inline-size: 22rem;
+  }
+
+  .nfc-portrait-card {
+    transform: rotate(-2deg);
+    padding: 0.36rem;
+  }
+
+  .nfc-portrait-card::before {
+    transform: translate(7px, 7px) rotate(4deg);
+  }
+
+  .nfc-portrait-card::after {
+    inline-size: 4.25rem;
+    block-size: 1.05rem;
+    inset-block-start: -0.5rem;
   }
 
   .nfc-portrait-inner img,
-  .nfc-portrait-placeholder {
-    block-size: clamp(12.5rem, 37dvh, 18.5rem);
+  .nfc-silhouette {
+    block-size: clamp(11.5rem, 34dvh, 17rem);
   }
 
   .nfc-dialog-col {
     align-items: center;
-    gap: 1.25rem;
+    gap: 1.75rem;
+  }
+
+  .nfc-stamp {
+    font-size: 0.84rem;
+    letter-spacing: 0.14em;
+    padding: 0.28rem 0.85rem;
+    transform: rotate(-3.5deg);
   }
 
   .nfc-dialog {
-    padding: 1.45rem 1.15rem 1rem;
+    padding: 1.55rem 1.1rem 0.95rem;
+    box-shadow: 5px 5px 0 var(--char-band-bg), 0 12px 24px rgba(16, 24, 30, 0.2);
+  }
+
+  .nfc-speaker {
+    inset-inline-start: 0.75rem;
+    inset-block-start: -1rem;
+    padding: 0.2rem 0.8rem;
+  }
+
+  .nfc-speaker-inner {
+    font-size: 0.82rem;
+  }
+
+  .nfc-speaker-sub {
+    font-size: 0.65rem;
   }
 
   .nfc-message {
@@ -338,24 +539,23 @@ a {
     margin-bottom: 0.85rem;
   }
 
-  .nfc-band-label {
-    font-size: 0.66rem;
-    letter-spacing: 0.1em;
+  .nfc-tbc {
+    font-size: 1rem;
   }
 }
 
-/* Gentle pulse only when reduced motion is NOT requested (well below flash limits) */
+/* Punchy blink animation only when reduced motion is NOT requested (well under 3 flashes/sec) */
 @media (prefers-reduced-motion: no-preference) {
   .nfc-tbc {
-    animation: nfc-pulse 2.4s ease-in-out infinite;
+    animation: nfc-blink 1.35s ease-in-out infinite;
   }
 
-  @keyframes nfc-pulse {
+  @keyframes nfc-blink {
     0%, 100% {
       opacity: 1;
     }
     50% {
-      opacity: 0.45;
+      opacity: 0.2;
     }
   }
 }
