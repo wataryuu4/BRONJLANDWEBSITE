@@ -1,0 +1,98 @@
+{
+  "nfcBasePath": "nfc",
+  "background": "isle-sea.jpg",
+  "topTape": "UNDER CONSTRUCTION // サイト工事中",
+  "bottomTape": "TO BE CONTINUED // 敬请期待・公開予定",
+  "gate": {
+    "title": "筹备中 · 秘藏入口",
+    "stamp": "立入禁止 · NFC 入口",
+    "speaker": "彼界岛 // BRONJLAND",
+    "message": "请使用支持 NFC 的设备轻触实体周边，进入对应角色的专属页面。"
+  },
+  "characters": [
+    {
+      "id": "zxy",
+      "slug": "zxy-7k3m",
+      "number": "NO.01",
+      "name": "笫咲影",
+      "romanized": "TSƏ QIAW JING",
+      "portrait": "nfc-zxy.jpg",
+      "portraitAlt": "笫咲影立绘",
+      "stamp": "立入禁止・鋭意制作中",
+      "message": "「还没有准备好……」",
+      "theme": {
+        "accent": "#3f8769",
+        "accentDeep": "#1f4738",
+        "tint": "#d7f0e4",
+        "halftone": "#6ec29e",
+        "bandBg": "#192320",
+        "tapeStripe": "#6ed1a7",
+        "tbcColor": "#286e51"
+      },
+      "entries": []
+    },
+    {
+      "id": "alice",
+      "slug": "alice-9r4p",
+      "number": "NO.02",
+      "name": "爱丽斯",
+      "romanized": "ALYSE BUZZ",
+      "portrait": "nfc-alice.jpg",
+      "portraitAlt": "爱丽斯立绘",
+      "stamp": "立入禁止・鋭意制作中",
+      "message": "「现在还不是时候」",
+      "theme": {
+        "accent": "#a84a5a",
+        "accentDeep": "#59222d",
+        "tint": "#f4dde2",
+        "halftone": "#d98998",
+        "bandBg": "#24191c",
+        "tapeStripe": "#e68899",
+        "tbcColor": "#963547"
+      },
+      "entries": []
+    },
+    {
+      "id": "luoxiaomeng",
+      "slug": "lxm-5v2n",
+      "number": "NO.03",
+      "name": "洛小儚",
+      "romanized": "LWO QIAW MƏNG",
+      "portrait": "nfc-lxm.jpg",
+      "portraitAlt": "洛小儚立绘",
+      "stamp": "立入禁止・鋭意制作中",
+      "message": "「不给你看。」",
+      "theme": {
+        "accent": "#b5652a",
+        "accentDeep": "#5e3112",
+        "tint": "#f5e4cf",
+        "halftone": "#df9b60",
+        "bandBg": "#241b15",
+        "tapeStripe": "#efb16b",
+        "tbcColor": "#a8561b"
+      },
+      "entries": []
+    },
+    {
+      "id": "bian",
+      "slug": "bian-4x8q",
+      "number": "NO.??",
+      "name": "苄",
+      "romanized": "BENZYL",
+      "portrait": "nfc-bian.jpg",
+      "portraitAlt": "苄 神秘剪影立绘",
+      "stamp": "立入禁止・極秘調整中",
+      "message": "「还没轮到我吗？」",
+      "theme": {
+        "accent": "#625696",
+        "accentDeep": "#2b2547",
+        "tint": "#e3dff2",
+        "halftone": "#8b7fc2",
+        "bandBg": "#1a1826",
+        "tapeStripe": "#a89ee0",
+        "tbcColor": "#53458c"
+      },
+      "entries": []
+    }
+  ]
+}
