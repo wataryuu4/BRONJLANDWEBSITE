@@ -84,7 +84,7 @@ if(fs.existsSync(nfcConfigPath)){
 
     const portraitHtml=(c.silhouette||!c.portrait)
       ? `<figure class="nfc-portrait-card"><div class="nfc-portrait-inner">${silhouetteSvg}</div></figure>`
-      : `<figure class="nfc-portrait-card"><div class="nfc-portrait-inner"><img src="../../${asset(c.portrait)}" alt="${e(c.portraitAlt||c.name)}" width="900" height="1400" fetchpriority="high" decoding="async"></div></figure>`;
+      : `<figure class="nfc-portrait-card"><div class="nfc-portrait-inner"><img src="../../${asset(c.portrait)}" alt="${e(c.portraitAlt||c.name)}" width="900" height="1600" fetchpriority="high" decoding="async"></div></figure>`;
 
     const entriesHtml=hasEntries
       ? `<div class="nfc-entries">${entries.map(en=>`<article class="nfc-entry">${en.date?`<time datetime="${e(en.date)}">${e(en.date)}</time>`:''}<h2>${e(en.title)}</h2><p>${e(en.body)}</p></article>`).join('')}</div>`

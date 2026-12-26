@@ -200,19 +200,19 @@ a {
 
 .nfc-portrait-inner img {
   display: block;
-  block-size: clamp(15.5rem, 54dvh, 27.5rem);
+  block-size: clamp(16rem, 56dvh, 28.5rem);
   inline-size: auto;
   max-inline-size: 100%;
-  aspect-ratio: 9 / 14;
+  aspect-ratio: 9 / 16;
   object-fit: cover;
-  object-position: center 18%;
+  object-position: center center;
 }
 
 /* Mysterious anime silhouette card (for unrevealed characters like 苄) */
 .nfc-silhouette {
   position: relative;
-  block-size: clamp(15.5rem, 54dvh, 27.5rem);
-  aspect-ratio: 9 / 14;
+  block-size: clamp(16rem, 56dvh, 28.5rem);
+  aspect-ratio: 9 / 16;
   display: grid;
   grid-template-rows: auto 1fr;
   background:
