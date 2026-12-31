@@ -101,3 +101,4 @@ if(fs.existsSync(nfcConfigPath)){
 }
 
 console.log('Generated '+fs.readdirSync(out).filter(x=>x.endsWith('.html')).length+' public root pages.');
+fs.cpSync(path.join(root,'dcd','calendar'),path.join(out,'dcd','calendar'),{recursive:true});

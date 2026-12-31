@@ -1,0 +1,48 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>星月历 · 尼恰拉卡统一传统历</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:4vw;color:#13394a;background:#f2f4ec;font:16px/1.6 system-ui}header{background:radial-gradient(ellipse at 85% 150%,#309a92,transparent 70%),#102e45;color:ivory;padding:28px;border-radius:20px;position:relative;overflow:hidden}
+svg{position:absolute;right:0;top:0;height:100%;max-width:46%;opacity:.72}h1{margin:6px 0;font:34px serif}small{letter-spacing:2px}nav,footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:18px 0}
+button,input,select{font:inherit;color:inherit;background:#fff;border:1px solid #cadad6;padding:6px 12px;border-radius:9px;cursor:pointer}button:hover{background:#d1e8df}#grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+#grid button{height:78px;padding:2px;font-size:21px}span{display:block;font-size:13px;color:#51716c}.fest span{color:#ab4f26;font-weight:bold}.fest{background:#fff3dc}#grid .on,.on span{background:#126861;color:white}article{margin-top:16px;border-left:4px solid #c48645;padding:10px 16px;background:white}summary{cursor:pointer}details,footer{font-size:14px}#info{color:#276459}header>*{position:relative}header svg{position:absolute}
+@media(max-width:600px){#grid{gap:2px}#grid button{height:62px;font-size:17px}span{font-size:11px}header{padding:18px}h1{font-size:26px}svg{opacity:.3}button,select,input{padding:5px}small{font-size:11px}}
+</style>
+<header><svg viewBox="0 0 300 180" fill="none" stroke="#ffe1a1"><circle cx="187" cy="98" r="84"/><circle cx="187" cy="98" r="69" stroke-dasharray="1 6"/><path d="M0 150Q130 110 300 145M0 165Q120 120 300 155M126 68L156 82 191 63 227 77 215 108 156 82 176 123" opacity=".5"/><g fill="#ffe1a1"><circle cx="126" cy="68" r="3"/><circle cx="156" cy="82" r="4"/><circle cx="191" cy="63" r="2"/><circle cx="227" cy="77" r="3"/><circle cx="215" cy="108" r="2"/><circle cx="176" cy="123" r="3"/><circle cx="197" cy="88" r="2"/></g></svg>
+<small>DECODIARY　 /　尼恰拉卡统一传统历</small><h1>星月历</h1><div id="headline"></div></header>
+<nav><button id="prev" aria-label="上个月">‹</button><select id="year" aria-label="年份"></select><select id="month" aria-label="月份"></select><button id="next" aria-label="下个月">›</button><input id="date" type="date" min="2017-01-01" max="2099-12-31" aria-label="跳转日期"><button id="home">回到 2059</button></nav>
+<main id="grid"></main><article aria-live="polite"><b id="full"></b><div id="info"></div></article>
+<footer id="links"></footer>
+<details><summary>历法说明 · 节期与月夜</summary><p>公历在上，大洋历在下。朔日、月序与闰月沿用中国农历，春节为正月初一，中秋为八月十五。南洋晨星年取六月十五日起首个廿三，北洋暮星年取立冬起首个十五，至次年春节收尾。点击上方节名可跳转。</p><p>按本地浏览器的中国历换算，立冬按太阳视黄经 225° 近似计算（东八区）。月夜名是传统称谓，不代表实测月相。建国前的日期按统一历法回推。节日标注不代表放假安排。</p></details>
+<script>
+const el=id=>document.getElementById(id),D=86400000,utc=(y,m,d)=>Date.UTC(y,m-1,d),iso=t=>new Date(t).toISOString().slice(0,10)
+const months='归潮 东风 花汛 隐星 候星 晨星 长航 明月 归帆 暮星 丰饶 守岁'.split(' '),nights='无月 初光 细弦 鱼钩 小舟 白帆 半轮 上弦 盈光 高月 近圆 海镜 迎望 待圆 望月 既望 迟升 银潮 夜航 深夜 退光 分夜 下弦 晓月 归舟 残弓 细帆 微光 隐月 寂夜'.split(' ')
+const fmt=new Intl.DateTimeFormat('en-u-ca-chinese',{timeZone:'UTC',year:'numeric',month:'numeric',day:'numeric'})
+if(fmt.resolvedOptions().calendar!=='chinese'){el('info').textContent='此浏览器不支持中国历，请使用新版 Chrome 或 Edge。';throw Error('calendar')}
+function lunar(t){let a=Object.fromEntries(fmt.formatToParts(t).map(p=>[p.type,p.value]));return {m:parseInt(a.month),d:+a.day,y:+a.relatedYear,leap:/bis/.test(a.month)}}
+function winter(y){let t=utc(y,11,7);for(let i=0;i<4;i++){let n=t/D-10957.5,s=x=>Math.sin(x*Math.PI/180),g=357.529+.98560028*n;t+=(225-(280.459+.98564736*n+1.915*s(g)+.02*s(2*g)-.00569)%360)*D/.9856}return Math.floor(t/D+1/3)*D}
+const cache={}
+function events(y){if(cache[y])return cache[y]
+function find(t,d,m){for(let i=0;i<65;i++,t+=D){let a=lunar(t);if(a.d===d&&(!m||a.m===m&&!a.leap))return t}throw Error(y)}
+let spring=find(utc(y,1,20),1,1),morning=find(utc(y,6,15),23),evening=find(winter(y),15)
+return cache[y]={除夕:spring-D,春节:spring,元宵:spring+14*D,晨星年:morning,中秋:find(utc(y,9,1),15,8),国庆:utc(y,9,21),立冬:winter(y),暮星年:evening}}
+const day=d=>({10:'初十',20:'二十',30:'三十'}[d]||['初','十','廿'][Math.floor(d/10)]+'〇一二三四五六七八九'[d%10])
+const mon=a=>(a.leap?'闰':'')+'正二三四五六七八九十冬腊'[a.m-1]+'月'
+let current
+function show(t){if(!(t>=utc(2017,1,1)&&t<utc(2100,1,1)))return
+current=t;let [y,m,d]=iso(t).split('-').map(Number),a=lunar(t),e=events(y),first=utc(y,m,1),last=utc(y,m+1,1),names=u=>Object.keys(e).filter(k=>e[k]===u)
+el('date').value=iso(t);el('year').value=y;el('month').value=m;el('prev').disabled=first===utc(2017,1,1);el('next').disabled=last===utc(2100,1,1)
+el('headline').textContent=y+' 年 '+m+' 月　'+(t<utc(2049,9,21)?'建国前 · 回推': '共和国 '+(y-2048)+' 年')
+let g=el('grid');g.innerHTML=[...'一二三四五六日'].map(x=>'<div>'+x+'</div>').join('')+'<i></i>'.repeat((new Date(first).getUTCDay()+6)%7)
+for(let u=first;u<last;u+=D){let b=document.createElement('button'),l=lunar(u),n=names(u);b.className=(u===t?'on ':'')+(n.length?'fest':'');b.innerHTML=new Date(u).getUTCDate()+'<span>'+(n[0]|| (l.d===1?mon(l):day(l.d)))+'</span>';b.title=[mon(l)+day(l.d),...n].join(' · ');b.onclick=()=>show(u);g.append(b)}
+el('full').textContent=iso(t)+'　星期'+'日一二三四五六'[new Date(t).getUTCDay()]+'　'+(names(t).join(' · ')|| (t<e.春节||t>e.暮星年?'暮星年节期':''))
+el('info').textContent='大洋历　'+'甲乙丙丁戊己庚辛壬癸'[(a.y-4)%10]+'子丑寅卯辰巳午未申酉戌亥'[(a.y-4)%12]+'年 '+mon(a)+day(a.d)+'　'+months[a.m-1]+'月 · '+nights[a.d-1]
+el('links').replaceChildren();for(let k of ['春节','晨星年','中秋','暮星年']){let b=document.createElement('button');b.textContent=k+' '+iso(e[k]).slice(5);b.onclick=()=>show(e[k]);el('links').append(b)}}
+
+for(let [id,start,end,s] of [['year',2017,2099,'年'],['month',1,12,'月']]){for(let i=start;i<=end;i++)el(id).add(new Option(i+s,i));el(id).onchange=()=>show(utc(+el('year').value,+el('month').value,1))}
+el('date').onchange=e=>show(e.target.valueAsNumber)
+el('prev').onclick=()=>show(utc(+el('year').value,+el('month').value-1,1))
+el('next').onclick=()=>show(utc(+el('year').value,+el('month').value+1,1))
+el('home').onclick=()=>show(utc(2059,9,21));el('home').onclick()
+</script></html>
