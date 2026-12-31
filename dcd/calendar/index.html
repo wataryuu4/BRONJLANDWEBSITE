@@ -11,7 +11,7 @@ button,input,select{font:inherit;color:inherit;background:#fff;border:1px solid 
 </style>
 <header><svg viewBox="0 0 300 180" fill="none" stroke="#ffe1a1"><circle cx="187" cy="98" r="84"/><circle cx="187" cy="98" r="69" stroke-dasharray="1 6"/><path d="M0 150Q130 110 300 145M0 165Q120 120 300 155M126 68L156 82 191 63 227 77 215 108 156 82 176 123" opacity=".5"/><g fill="#ffe1a1"><circle cx="126" cy="68" r="3"/><circle cx="156" cy="82" r="4"/><circle cx="191" cy="63" r="2"/><circle cx="227" cy="77" r="3"/><circle cx="215" cy="108" r="2"/><circle cx="176" cy="123" r="3"/><circle cx="197" cy="88" r="2"/></g></svg>
 <small>DECODIARY　 /　尼恰拉卡统一传统历</small><h1>星月历</h1><div id="headline"></div></header>
-<nav><button id="prev" aria-label="上个月">‹</button><select id="year" aria-label="年份"></select><select id="month" aria-label="月份"></select><button id="next" aria-label="下个月">›</button><input id="date" type="date" min="2017-01-01" max="2099-12-31" aria-label="跳转日期"><button id="home">回到 2059</button></nav>
+<nav><button id="prev" aria-label="上个月">‹</button><select id="year" aria-label="年份"></select><select id="month" aria-label="月份"></select><button id="next" aria-label="下个月">›</button><input id="date" type="date" min="2017-01-01" max="2099-12-31" aria-label="跳转日期"><button id="today">今天</button><button id="home">2059 双节</button></nav>
 <main id="main"><div id="grid"></div></main><article aria-live="polite"><b id="full"></b><div id="info"></div></article>
 <footer id="links"></footer>
 <details><summary>历法说明 · 节期与月夜</summary><p>公历在上，大洋历在下。朔日、月序与闰月沿用中国农历，春节为正月初一，中秋为八月十五。南洋晨星年取六月十五日起首个廿三，北洋暮星年取立冬起首个十五，至次年春节收尾。点击上方节名可跳转。</p><p>按本地浏览器的中国历换算，立冬按太阳视黄经 225° 近似计算（东八区）。月夜名是传统称谓，不代表实测月相。建国前的日期按统一历法回推。节日标注不代表放假安排。</p></details>
@@ -44,5 +44,5 @@ for(let [id,start,end,s] of [['year',2017,2099,'年'],['month',1,12,'月']]){for
 el('date').onchange=e=>show(e.target.valueAsNumber)
 el('prev').onclick=()=>show(utc(+el('year').value,+el('month').value-1,1))
 el('next').onclick=()=>show(utc(+el('year').value,+el('month').value+1,1))
-el('home').onclick=()=>show(utc(2059,9,21));el('home').onclick()
+el('home').onclick=()=>show(utc(2059,9,21));el('today').onclick=()=>{const n=new Date();show(utc(n.getFullYear(),n.getMonth()+1,n.getDate()))};el('today').onclick()
 </script></html>
